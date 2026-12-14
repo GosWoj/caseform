@@ -1,0 +1,159 @@
+@font-face {
+  font-family: DM;
+  src: url(/assets/dm-sans-latin-wght-normal.woff2);
+}
+:root {
+  --ink: #1d1b32;
+  --muted: #69697e;
+  --purple: #6741df;
+  --line: #e4e3ed;
+  --bg: #fafafd;
+  --panel: white;
+  --lav: #eee9ff;
+}
+.dark {
+  color-scheme: dark;
+  --ink: #f7f5ff;
+  --muted: #c0bbce;
+  --purple: #b59aff;
+  --line: #403b50;
+  --bg: #181622;
+  --panel: #242133;
+  --lav: #38304c;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    500 15px/1.5 DM,
+    sans-serif;
+}
+a,
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button,
+a,
+summary,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button,
+.primary,
+.row,
+.line,
+.actions,
+.actions a,
+.bar,
+.brand,
+nav,
+nav a,
+.tabs,
+strong,
+.tools,
+.tools label,
+small,
+.back,
+.ratings {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button,
+.primary {
+  justify-content: center;
+  font-weight: 650;
+  transition: 0.16s;
+}
+button:hover,
+a:hover,
+button.on,
+nav .on {
+  color: var(--purple);
+}
+i {
+  display: inline-block;
+  width: var(--size);
+  height: var(--size);
+  mask: var(--image) center/contain no-repeat;
+  background: currentColor;
+  flex: none;
+  vertical-align: middle;
+}
+.wrap,
+main,
+footer {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  height: 74px;
+  justify-content: space-between;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -1.1px;
+}
+nav {
+  height: 100%;
+  gap: 34px;
+  margin-right: 28px;
+}
+nav a,
+.tabs button {
+  position: relative;
+  height: 100%;
+  font-weight: 650;
+  color: var(--muted);
+}
+.on:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  height: 3px;
+  background: var(--purple);
+  width: 100%;
+  border-radius: 3px;
+}
+.actions {
+  gap: 20px;
+  font-size: 14px;
+}
+.actions a {
+  gap: 6px;
+  font-weight: 650;
+  border-right: 1px solid var(--line);
+  padding-right: 20px;
+}
+.actions a i {
+  background: #ff762b;
+}
+main {
+  padding-top: 32px;
+  min-height: 80vh;
+}

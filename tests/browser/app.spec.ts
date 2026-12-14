@@ -1,0 +1,116 @@
+import { test, expect } from "@playwright/test";
+import { cases, lessons } from "../../src/catalog";
+
+test("search, filters, saved cases and theme survive the intended transitions", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cards = page.locator("article");
+  await expect(cards).toHaveCount(15);
+  await cards.first().locator("button").click();
+  await page.getByLabel("Toggle theme").click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass("dark");
+  await page.getByText("Saved", { exact: true }).click();
+  await expect(cards).toHaveCount(1);
+  await page.getByText("All cases").click();
+  await page.click("#filter");
+  await page.locator("select").first().selectOption({ label: "Root cause" });
+  await page.getByText("Apply filters").click();
+  await expect(cards).toHaveCount(3);
+  await page.fill("input", "Chess");
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText("Chess.com");
+});
+test("restores legacy drafts safely and pauses the timer on navigation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const draft = "<b>My analysis</b> & notes";
+  await page.evaluate(
+    (draft) =>
+      localStorage.setItem(
+        "caseform-v1",
+        JSON.stringify({
+          records: { "case-study-spotify": { draft } },
+          days: [],
+          daily: {},
+        }),
+      ),
+    draft,
+  );
+  await page.reload();
+  await page.click(".hero a");
+  await expect(page.locator("textarea")).toHaveValue(draft);
+  await page.click("#timer");
+  await expect(page.locator("#timer")).toContainText("19:");
+  await page.click(".back");
+  await page.click(".hero a");
+  await expect(page.locator("#timer")).toHaveAccessibleName("Start timer");
+  await page.click("[data-action=resetTimer]");
+  await expect(page.locator("#timer")).toContainText("20:00");
+});
+test("all case briefs, model answers, self-reviews and scores", async ({
+  page,
+}) => {
+  for (const t of cases) {
+    await page.goto("/#" + t.id);
+    await expect(page.locator("h1")).toHaveText(t.scenario.title);
+    await page.fill("textarea", "My case analysis");
+    await page.click(".editor .border");
+    await expect(page.locator("#model")).toBeVisible();
+    await expect(page.locator("#model")).toContainText(/.{30}/);
+    await page.click(".editor .primary");
+    await expect(page.locator("#finish")).toBeDisabled();
+    const strong = page.locator('input[value="3"]');
+    await expect(strong).toHaveCount(t.scenario.rubric.length);
+    for (const option of await strong.all()) await option.check();
+    await page.click("#finish");
+    await expect(page.locator("#finish")).toHaveText("Completed");
+  }
+  await page.reload();
+  await page.click('nav a[href="#progress"]');
+  await expect(page.locator("main")).toContainText("15/15");
+  await page.goto("/#case-study-spotify");
+  await page.fill("textarea", "Updated");
+  await page.click(".editor .primary");
+  await expect(page.locator("#finish")).toBeEnabled();
+});
+test("daily question and all lesson quizzes", async ({ page }) => {
+  await page.goto("/#lessons");
+  await page.locator(".option").first().click();
+  await page.reload();
+  await expect(page.locator(".option").first()).toBeDisabled();
+  for (const t of lessons) {
+    await page.goto("/#" + t.id);
+    await expect(page.locator("h1")).toHaveText(t.lesson.title);
+    for (const q of t.quiz) {
+      await page.locator(".option").nth(q.correct).click();
+      await expect(page.locator("#question p")).toContainText("Correct!");
+      await page.click("#question .primary");
+    }
+    await expect(page.locator("#question")).toContainText("5/5");
+  }
+});
+test("responsive layouts and local assets", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  for (const hash of ["cases", "case-study-spotify", "lessons", "progress"]) {
+    await page.goto("/#" + hash);
+    await expect(page.locator("h1")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 430, 700, 768, 850, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 810 });
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        hash + " at " + width,
+      ).toBe(true);
+    }
+  }
+  expect(errors).toEqual([]);
+});
