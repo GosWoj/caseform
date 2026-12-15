@@ -22,7 +22,7 @@ function $(s: string) {
   return el;
 }
 const icon = (name: string, size = 18) =>
-  `<i aria-hidden="true" style="--image:url(assets/${name}.svg);--size:${size}px"></i>`;
+  `<i aria-hidden="true" style="--image:url(${new URL(`assets/${name}.svg`, document.baseURI).href});--size:${size}px"></i>`;
 const escapeText = (s: string) =>
   String(s)
     .replaceAll("&", "&amp;")
