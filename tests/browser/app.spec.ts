@@ -6,7 +6,7 @@ test("search, filters, saved cases and theme survive the intended transitions", 
 }) => {
   await page.goto("/");
   const cards = page.locator("article");
-  await expect(cards).toHaveCount(15);
+  await expect(cards).toHaveCount(cases.length);
   await cards.first().locator("button").click();
   await page.getByLabel("Toggle theme").click();
   await page.reload();
@@ -17,7 +17,9 @@ test("search, filters, saved cases and theme survive the intended transitions", 
   await page.click("#filter");
   await page.locator("select").first().selectOption({ label: "Root cause" });
   await page.getByText("Apply filters").click();
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(
+    cases.filter((t) => t.skill === "Root cause").length,
+  );
   await page.fill("input", "Chess");
   await expect(cards).toHaveCount(1);
   await expect(cards).toContainText("Chess.com");
@@ -46,7 +48,9 @@ test("restores legacy drafts safely and pauses the timer on navigation", async (
   await expect(page.locator("#timer")).toContainText("19:");
   await page.click(".back");
   await page.click(".hero a");
-  await expect(page.locator("#timer")).toHaveAccessibleName("Start timer");
+  await expect(page.locator("#timer")).toHaveAccessibleName(
+    /^Start timer \d+:\d{2}$/,
+  );
   await page.click("[data-action=resetTimer]");
   await expect(page.locator("#timer")).toContainText("20:00");
 });
@@ -70,7 +74,9 @@ test("all case briefs, model answers, self-reviews and scores", async ({
   }
   await page.reload();
   await page.click('nav a[href="#progress"]');
-  await expect(page.locator("main")).toContainText("15/15");
+  await expect(page.locator("main")).toContainText(
+    `${cases.length}/${cases.length}`,
+  );
   await page.goto("/#case-study-spotify");
   await page.fill("textarea", "Updated");
   await page.click(".editor .primary");
@@ -89,7 +95,9 @@ test("daily question and all lesson quizzes", async ({ page }) => {
       await expect(page.locator("#question p")).toContainText("Correct!");
       await page.click("#question .primary");
     }
-    await expect(page.locator("#question")).toContainText("5/5");
+    await expect(page.locator("#question")).toContainText(
+      `${t.quiz.length}/${t.quiz.length}`,
+    );
   }
 });
 test("responsive layouts and local assets", async ({ page }) => {
