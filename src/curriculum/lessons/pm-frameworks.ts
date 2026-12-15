@@ -49,67 +49,135 @@ export default {
   quiz: [
     {
       question:
-        "A PM says: 'We should add in-app chat because our competitor has it.' What PM principle are they violating?",
+        "Commuters download podcasts before entering a tunnel. Which statement captures the job they want done?",
       options: [
-        "They're not using a formal framework like CIRCLES to evaluate the idea",
-        "They're failing to write a proper PRD before proposing the feature",
-        "They're prioritizing without a scoring model like RICE",
-        "They're skipping the problem space, they haven't established that users actually need this",
+        {
+          text: "Reduce mobile data use during the commute",
+          feedback:
+            "Saving data is plausible, but the tunnel points more directly to interrupted playback.",
+        },
+        {
+          text: "Schedule automatic downloads before commuting",
+          feedback:
+            "This commits to automation before considering other ways to keep audio playing.",
+        },
+        {
+          text: "Find a larger selection of offline podcasts",
+          feedback:
+            "The observed barrier is connectivity. There is no evidence of a catalog gap.",
+        },
+        {
+          text: "Keep listening when the connection drops",
+          feedback:
+            "This describes the outcome in context and leaves room for several solutions.",
+        },
       ],
       correct: 3,
-      explanation:
-        "Jumping to a solution (in-app chat) because a competitor has it skips the problem space entirely. The right question first is: 'Do our users have a communication need we're not meeting?' Competitor features are signals, not requirements.",
-    },
-    {
-      question: "Which user story is written correctly?",
-      options: [
-        "'As a late-night user, I want a dark mode, so that I can read without straining my eyes'",
-        "'Build a dark mode for the app'",
-        "'Users want dark mode because everyone else has it'",
-        "'Dark mode should be added in the next sprint'",
-      ],
-      correct: 0,
-      explanation:
-        "A proper user story follows: 'As a [user], I want [action], so that [benefit].' It grounds the requirement in a real user context and a clear reason, which makes it much easier to decide what to build and how to measure success.",
     },
     {
       question:
-        "According to the Jobs-to-be-Done framework, why do people actually use Instagram?",
+        "A team is investigating missed deliveries. Which statement keeps the discussion in the problem space?",
       options: [
-        "To upload and store photos",
-        "To view content from their favorite influencers",
-        "To 'hire' the app for jobs like staying connected, getting validation, discovering trends, or building a personal brand",
-        "To access a social media feed",
+        {
+          text: "Buildings need a shared delivery access code",
+          feedback:
+            "A shared code commits to a specific access mechanism before testing it.",
+        },
+        {
+          text: "Residents should get a live map of the van",
+          feedback:
+            "A map assumes knowing the van’s location resolves the missed handoff.",
+        },
+        {
+          text: "Drivers need a one-tap arrival notification",
+          feedback:
+            "A one-tap alert is one proposed solution to the access problem.",
+        },
+        {
+          text: "Residents often miss driver access requests",
+          feedback:
+            "It names an obstacle without prescribing a particular channel or feature.",
+        },
+      ],
+      correct: 3,
+    },
+    {
+      question:
+        "Which user story gives a designer both a clear goal and room to choose the interface?",
+      options: [
+        {
+          text: "As a host, I want a weekly email listing all my reservations",
+          feedback:
+            "An email digest specifies a delivery method without explaining the decision it supports.",
+        },
+        {
+          text: "As a host, I want a better calendar so I can work faster",
+          feedback:
+            "The broad goal gives little guidance about which task needs improvement.",
+        },
+        {
+          text: "As a host, I want a red badge beside each conflicting date",
+          feedback:
+            "A badge specifies how to display information and leaves the purpose implicit.",
+        },
+        {
+          text: "As a host, I want to spot clashes so I can avoid double bookings",
+          feedback:
+            "The role, need and outcome are clear while the interaction remains open.",
+        },
+      ],
+      correct: 3,
+    },
+    {
+      question:
+        "In a CIRCLES interview you have clarified the goal and identified three user groups. Each faces different obstacles. What comes before comparing solutions?",
+      options: [
+        {
+          text: "Draft a release plan for the largest group",
+          feedback:
+            "Size alone does not establish urgency, and a release plan is premature.",
+        },
+        {
+          text: "List competing products and rank their main features",
+          feedback:
+            "Competitors can inspire ideas but cannot choose your target user for you.",
+        },
+        {
+          text: "Pick a user segment and rank the needs it faces",
+          feedback:
+            "A specific user and need give you a basis for judging ideas.",
+        },
+        {
+          text: "Estimate effort for the most common feature requests",
+          feedback:
+            "Requests are proposed fixes. Their cost says little about whose need matters most.",
+        },
       ],
       correct: 2,
-      explanation:
-        "JTBD reframes user motivation: people hire Instagram for specific emotional or functional jobs, feeling connected, getting attention, being entertained. Each 'job' has different requirements and should influence different feature decisions.",
     },
     {
       question:
-        "In a PM interview, you're asked: 'Design a product for elderly users to manage their medications.' What should you do FIRST?",
+        "Two engineers disagree about what happens when an invitation expires. What would best resolve this in a PRD?",
       options: [
-        "List features: reminders, dosage tracking, doctor integration",
-        "Clarify the goal, what does success look like? What constraints exist?",
-        "Jump to the recommendation to show confidence",
-        "Ask about the tech stack and platform constraints",
+        {
+          text: "Include a screenshot of a successful invitation",
+          feedback: "The happy path leaves the expired state undefined.",
+        },
+        {
+          text: "Specify what an expired link shows and how to get a new one",
+          feedback: "A testable rule covers the failure and the recovery path.",
+        },
+        {
+          text: "Name the service that stores invitation tokens",
+          feedback: "The storage choice leaves the user-facing behavior open.",
+        },
+        {
+          text: "Add a target for invitation acceptance rates",
+          feedback:
+            "A success metric evaluates results but gives no rule for expired links.",
+        },
       ],
       correct: 1,
-      explanation:
-        "The first step in CIRCLES is 'Comprehend the situation.' Clarifying the goal, context, and constraints before brainstorming ensures you're solving the right problem. Jumping to features before understanding the problem produces low-quality, generic answers.",
-    },
-    {
-      question:
-        "A PM is writing a PRD and lists: 'User profile customization, friend recommendations, and in-app payments.' Why is this PRD incomplete?",
-      options: [
-        "It doesn't include mockups or wireframes",
-        "The features listed are too broad, they need to be broken into tasks",
-        "It hasn't been reviewed by engineering and design",
-        "It's missing the problem statement, success metrics, and out-of-scope section",
-      ],
-      correct: 3,
-      explanation:
-        "A feature list alone is an incomplete PRD. Without a problem statement (why?), success metrics (how will we know it worked?), and out-of-scope definition (what are we NOT building?), a team can't make good decisions or know when they're done.",
     },
   ],
   resources: [

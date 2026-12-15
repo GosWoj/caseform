@@ -20,7 +20,14 @@ import {
   setSearch,
   refreshSaved,
 } from "./pages/practice";
-import { workspace, switchPanel, finish, draft, rate } from "./pages/workspace";
+import {
+  syncWorkspace,
+  workspace,
+  switchPanel,
+  finish,
+  draft,
+  rate,
+} from "./pages/workspace";
 import { learn, lesson, answer, next, startQuiz } from "./pages/learn";
 import { progress, download, importBackup } from "./pages/progress";
 function render() {
@@ -120,7 +127,11 @@ document.addEventListener("change", ({ target }) => {
 window.addEventListener("activity", header);
 window.onhashchange = render;
 render();
+window.addEventListener("draft-conflict", () => {
+  if (active && "scenario" in active) syncWorkspace();
+});
 window.addEventListener("progress-sync", () => {
+  if (active && "scenario" in active) syncWorkspace();
   header();
   if (!active && route === "progress") progress();
   if (!active && route === "cases") renderCases();

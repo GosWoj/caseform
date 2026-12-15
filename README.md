@@ -33,9 +33,9 @@ Each case and lesson has its own file in `src/curriculum/`. Register new topics 
 
 The Practice tab shows all cases. Search, save a case or select a skill, industry and time limit. The optional timer pauses when you leave a case. Your answer stays editable after time expires. Compare your reasoning with the model answer and rate each dimension from 1 to 3. Complete the case after writing an answer and rating every dimension. Editing a completed answer reopens it for review.
 
-Learn includes lessons, quizzes, a rotating daily question and additional resources. Completing a case or answering a quiz question contributes to the streak. Progress shows current self-assessments and the most recent completed quiz scores.
+Learn includes lessons, quizzes, a rotating daily question and additional resources. Each attempt shuffles the answers. After choosing, review the explanation and expand “Why the other answers fall short” to compare alternatives. Completing a case or answering a quiz question contributes to the streak. Progress shows current self-assessments and the most recent completed quiz scores.
 
-All data stays in local storage for this browser and origin. Clearing site data removes it. In Progress, choose Export to download a JSON backup including drafts. Choose Restore and confirm to replace the current progress with a backup. Tabs share changes. If two tabs edit the same draft, the last save wins. External reading links open third-party sites.
+All data stays in local storage for this browser and origin. Clearing site data removes it. In Progress, choose Export to download a JSON backup including drafts. Choose Restore and confirm to replace the current progress with a backup. Tabs share changes. If edits overlap, open “View another draft from this case” above the editor to recover the other text. Backups include these copies. External reading links open third-party sites.
 
 ## Third-party notices
 

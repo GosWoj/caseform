@@ -1,3 +1,4 @@
+import { shuffleOptions } from "../../src/services/quiz";
 import { it, expect } from "vitest";
 import { review, words, streakLength } from "../../src/services/scoring";
 import { loadProgress } from "../../src/services/progress";
@@ -60,7 +61,13 @@ it("rejects unsafe and malformed backup records", () => {
 it("validates each quiz answer and explanation", () => {
   for (const q of lessons.flatMap((l) => l.quiz)) {
     expect(q.options[q.correct]).toBeTruthy();
-    expect(q.explanation.trim()).toBeTruthy();
+    expect(new Set(q.options.map((o) => o.text)).size).toBe(q.options.length);
+    for (const o of q.options) expect(o.feedback.trim()).toBeTruthy();
+    const order = shuffleOptions(q, () => 0);
+    expect(order).not.toEqual(q.options.map((_, i) => i));
+    expect(order.slice().sort((a, b) => a - b)).toEqual(
+      q.options.map((_, i) => i),
+    );
   }
 });
 it("requires a draft and every rating in range", () => {
@@ -98,4 +105,30 @@ it("recovers when storage is disabled or unreadable", () => {
       throw Error();
     }).days,
   ).toEqual([]);
+});
+it("keeps length shortcuts close to guessing", () => {
+  const questions = lessons.flatMap((l) => l.quiz);
+  for (const extreme of [Math.min, Math.max]) {
+    const hits = questions.filter(
+      (q) =>
+        q.options[q.correct].text.length ===
+        extreme(...q.options.map((o) => o.text.length)),
+    );
+    expect(hits.length / questions.length).toBeLessThanOrEqual(0.35);
+  }
+});
+it("retains competing edits even when both tabs write before storage events arrive", () => {
+  const base: Progress = {
+    records: { spotify: { draft: "start" } },
+    days: [],
+    daily: {},
+  };
+  const local = structuredClone(base),
+    remote = structuredClone(base);
+  local.records.spotify.draft = "first";
+  remote.records.spotify.draft = "second";
+  expect(mergeProgress(base, local, remote).records.spotify).toEqual({
+    draft: "first",
+    alternateDrafts: ["second"],
+  });
 });

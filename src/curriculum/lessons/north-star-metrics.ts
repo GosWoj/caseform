@@ -45,67 +45,133 @@ export default {
   quiz: [
     {
       question:
-        "Why is 'Monthly Revenue' generally a poor choice for a North Star Metric?",
+        "A tutoring marketplace wants one weekly measure of students actually receiving instruction. Which metric fits best?",
       options: [
-        "It's too difficult to track accurately across different currencies",
-        "Revenue metrics should be tracked weekly, not monthly",
-        "It's a lagging business outcome, it doesn't directly measure whether users are getting value",
-        "It combines too many product lines into a single number",
-      ],
-      correct: 2,
-      explanation:
-        "Revenue is a consequence of user value, not the value itself. A company can grow revenue short-term through pricing changes or discounts while its product actually gets worse. NSMs should measure user value that predicts long-term revenue health.",
-    },
-    {
-      question:
-        "Slack's North Star Metric is 'messages sent per active organization per day.' Why is this a strong NSM?",
-      options: [
-        "It measures actual team collaboration behavior, which directly reflects Slack's core value proposition",
-        "It's easy to manipulate and shows growth quickly",
-        "It's the metric investors care about most during fundraising",
-        "It's aligned with how email metrics are tracked, making it easier to benchmark",
-      ],
-      correct: 0,
-      explanation:
-        "Slack's value is team communication. If teams are sending messages daily, they're actively collaborating, that's genuine product value. This metric also predicts retention (active teams keep paying) and is directly influenced by product improvements.",
-    },
-    {
-      question:
-        "A PM at a recipe app has two candidate NSMs: (A) 'recipes viewed per week' and (B) 'recipes cooked per week.' Which is better and why?",
-      options: [
-        "'Recipes viewed' is better — it's easier to track and includes more user touchpoints",
-        "'Recipes viewed' is better — viewing more recipes signals stronger intent to cook",
-        "Both are equally valid as co-North Star metrics",
-        "'Recipes cooked' is better — it measures actual value delivery (cooking a meal), not just browsing",
+        {
+          text: "Hours tutors make available for booking",
+          feedback: "Supply matters, but available hours may go unused.",
+        },
+        {
+          text: "Tutoring sessions booked by students",
+          feedback: "Bookings include cancellations and no-shows.",
+        },
+        {
+          text: "Students who message at least one tutor",
+          feedback: "A conversation shows interest before instruction happens.",
+        },
+        {
+          text: "Tutoring sessions completed each week",
+          feedback:
+            "A completed session records a delivered service for both sides of the marketplace.",
+        },
       ],
       correct: 3,
-      explanation:
-        "'Recipes cooked' is the actual value the app delivers, helping people cook meals. 'Recipes viewed' is a proxy that could include aimless browsing. NSMs should measure value delivered, not just activity. The gap between viewed and cooked would also reveal activation problems.",
-    },
-    {
-      question: "In the AARRR framework, the 'Activation' stage refers to:",
-      options: [
-        "The moment a new user first hears about your product",
-        "The first time a user experiences the core value of your product",
-        "When a user upgrades from free to paid",
-        "The moment a user refers a friend",
-      ],
-      correct: 1,
-      explanation:
-        "Activation is about the 'aha moment', when a new user first experiences why your product is valuable. For Dropbox, it's when you sync your first file across devices. For Twitter, it was following 30 people in your first week. Poor activation is why many apps have great downloads but poor retention.",
     },
     {
       question:
-        "What is the relationship between a North Star Metric and input metrics?",
+        "A collaboration tool tracks teams completing a shared project each month. The onboarding team owns invitations. Which input can it influence most directly?",
       options: [
-        "They are the same thing, input metrics is just another term for NSM",
-        "Input metrics measure user acquisition; the NSM measures long-term retention",
-        "The NSM is the top-level outcome; input metrics are the specific levers teams optimize to move it",
-        "Input metrics are only used during growth phases; NSMs are used during maturity",
+        {
+          text: "Time from project creation to final approval",
+          feedback:
+            "Approval bottlenecks often lie downstream of adding collaborators.",
+        },
+        {
+          text: "Number of projects completed per active team",
+          feedback:
+            "This outcome also depends on the work teams do long after onboarding.",
+        },
+        {
+          text: "Monthly revenue from multi-seat subscriptions",
+          feedback:
+            "Pricing and renewals drive revenue even when invitations stay unchanged.",
+        },
+        {
+          text: "Share of new teams with an invite accepted in week one",
+          feedback:
+            "Acceptance creates a collaborator and responds directly to invitation flow changes.",
+        },
+      ],
+      correct: 3,
+    },
+    {
+      question:
+        "A learning app rewards lesson completions. Authors split each lesson into five parts and completions surge. Which replacement best captures learning?",
+      options: [
+        {
+          text: "Learners passing a weekly mastery check",
+          feedback:
+            "A stable test of understanding resists changes in lesson length.",
+        },
+        {
+          text: "Share of learners starting a second lesson",
+          feedback:
+            "Shorter lessons make the second start easier without proving mastery.",
+        },
+        {
+          text: "Average lessons completed per active learner",
+          feedback: "Splitting content also inflates the per-learner count.",
+        },
+        {
+          text: "Weekly minutes spent reading lesson material",
+          feedback:
+            "Longer reading time can indicate difficulty or distraction.",
+        },
+      ],
+      correct: 0,
+    },
+    {
+      question:
+        "Meal deliveries rise, but more orders arrive late. The team wants to keep delivery volume as its North Star. What should constrain growth?",
+      options: [
+        {
+          text: "A target for weekly active delivery drivers",
+          feedback:
+            "Staffing helps capacity but does not measure customer experience directly.",
+        },
+        {
+          text: "A ceiling on average restaurant prep time",
+          feedback:
+            "Prep time misses traffic, dispatch and other causes of late delivery.",
+        },
+        {
+          text: "A limit on the proportion of late orders",
+          feedback:
+            "A rate sets a clear quality limit even as order volume changes.",
+        },
+        {
+          text: "A minimum number of on-time orders per week",
+          feedback:
+            "This count can rise while the share of late orders gets worse.",
+        },
       ],
       correct: 2,
-      explanation:
-        "The NSM is the company-wide measure of value. Input metrics are the specific, actionable levers below it, like search conversion rate, onboarding completion, or feature adoption, that teams work on daily. Moving the inputs should move the NSM.",
+    },
+    {
+      question:
+        "A file-sharing service wants to measure referral in AARRR. Which event most clearly marks a successful referral?",
+      options: [
+        {
+          text: "A teammate’s invite brings in a new account",
+          feedback: "A current user brought someone new into the product.",
+        },
+        {
+          text: "An existing teammate reopens a shared folder",
+          feedback:
+            "A returning user signals retention within the existing team.",
+        },
+        {
+          text: "A trial account upgrades to a paid team plan",
+          feedback:
+            "An upgrade is a revenue event, even when collaboration influenced it.",
+        },
+        {
+          text: "A new user uploads a first shared document",
+          feedback:
+            "This signals activation without identifying how the user arrived.",
+        },
+      ],
+      correct: 0,
     },
   ],
   resources: [

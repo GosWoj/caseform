@@ -2,7 +2,7 @@ import type { TopicProgress } from "./scoring";
 export interface Progress {
   records: Record<string, TopicProgress>;
   days: string[];
-  daily: Record<string, number>;
+  daily: Record<string, number | string>;
   dark?: boolean;
 }
 function map(value: unknown): value is Record<string, unknown> {
@@ -20,6 +20,10 @@ function validRecord(r: unknown): r is TopicProgress {
         case "done":
         case "saved":
           return typeof v === "boolean";
+        case "alternateDrafts":
+          return (
+            Array.isArray(v) && v.every((item) => typeof item === "string")
+          );
         case "draft":
           return typeof v === "string";
         case "remaining":
@@ -47,7 +51,8 @@ export function parseProgress(raw: string): Progress {
     !Array.isArray(p.days) ||
     !p.days.every(date) ||
     !Object.entries(p.daily).every(
-      ([key, value]) => date(key) && integer(value),
+      ([key, value]) =>
+        date(key) && (integer(value) || typeof value === "string"),
     ) ||
     !Object.entries(p.records).every(
       ([id, r]) =>
@@ -87,6 +92,19 @@ export function mergeProgress(
   for (const [id, r] of Object.entries(local.records)) {
     const before = base.records[id] ?? {};
     const target = merged.records[id] ?? {};
+    const versions = new Set([
+      ...(target.alternateDrafts ?? []),
+      ...(r.alternateDrafts ?? []),
+    ]);
+    const changed = r.draft !== before.draft;
+    if (
+      changed &&
+      target.draft &&
+      target.draft !== before.draft &&
+      target.draft !== r.draft
+    )
+      versions.add(target.draft);
+    if (versions.size) target.alternateDrafts = [...versions];
     for (const key of [
       "draft",
       "done",
@@ -98,6 +116,7 @@ export function mergeProgress(
       if (r[key] === undefined) delete target[key];
       else Object.assign(target, { [key]: r[key] });
     }
+    if (changed && !r.done && target.done) target.done = false;
     for (const [i, n] of Object.entries(r.ratings ?? {}))
       if (n !== before.ratings?.[+i]) (target.ratings ??= {})[+i] = n;
     if (Object.keys(target).length) merged.records[id] = target;

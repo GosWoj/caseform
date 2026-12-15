@@ -84,14 +84,23 @@ test("all case briefs, model answers, self-reviews and scores", async ({
 });
 test("daily question and all lesson quizzes", async ({ page }) => {
   await page.goto("/#lessons");
-  await page.locator(".option").first().click();
+  const daily = page.locator(".option").first();
+  const chosen = await daily.innerText();
+  await daily.click();
   await page.reload();
-  await expect(page.locator(".option").first()).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: chosen, exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.locator(".option.wrong,.option.correct").filter({ hasText: chosen }),
+  ).toHaveCount(1);
   for (const t of lessons) {
     await page.goto("/#" + t.id);
     await expect(page.locator("h1")).toHaveText(t.lesson.title);
     for (const q of t.quiz) {
-      await page.locator(".option").nth(q.correct).click();
+      await page
+        .getByRole("button", { name: q.options[q.correct].text, exact: true })
+        .click();
       await expect(page.locator("#question p")).toContainText("Correct!");
       await page.click("#question .primary");
     }

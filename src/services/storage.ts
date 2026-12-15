@@ -34,10 +34,17 @@ function write(replacement?: Progress) {
     const latest =
       raw === null ? { days: [], daily: {}, records: {} } : parseProgress(raw);
     const next = replacement ?? mergeProgress(baseline, data, latest);
+    const conflict = Object.entries(next.records).some(
+      ([id, r]) =>
+        r.alternateDrafts?.length !==
+          baseline.records[id]?.alternateDrafts?.length ||
+        r.draft !== data.records[id]?.draft,
+    );
     localStorage.setItem(key, JSON.stringify(next));
     data = next;
     baseline = structuredClone(next);
     status(false);
+    if (conflict) window.dispatchEvent(new Event("draft-conflict"));
     return true;
   } catch {
     status(true);

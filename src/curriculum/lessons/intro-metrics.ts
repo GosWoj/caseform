@@ -53,68 +53,135 @@ export default {
   quiz: [
     {
       question:
-        "A mobile app celebrates reaching '10 million downloads.' Why might a PM push back on using this as a key success metric?",
+        "A campaign doubled signups. You want to know whether a higher share reaches the first meaningful action within a week. What should you compare?",
       options: [
-        "Downloads are too hard to track accurately",
-        "Downloads only go up, they don't reveal whether users are getting value or returning",
-        "Downloads aren't tracked by Apple or Google accurately",
-        "This metric is only useful for consumer apps, not B2B apps",
-      ],
-      correct: 1,
-      explanation:
-        "Total downloads is a classic vanity metric. It always increases and never decreases, so it creates a false sense of progress. Actionable metrics like Day-7 retention or activation rate reveal whether users actually found value.",
-    },
-    {
-      question:
-        "Which metric best measures whether new users are experiencing value quickly after signing up?",
-      options: [
-        "Monthly Active Users (MAU)",
-        "Total revenue",
-        "Time-to-first-value / Activation rate",
-        "App store rating",
-      ],
-      correct: 2,
-      explanation:
-        "Activation rate measures whether new users complete a key action that signals they've found value, like posting their first photo, sending their first message, or completing onboarding. It's the bridge between acquisition and retention.",
-    },
-    {
-      question:
-        "Your app's MAU is 500,000 and DAU is 50,000. What is the DAU/MAU ratio and what does it tell you?",
-      options: [
-        "10%, the average user opens the app about 3 days per month",
-        "90%, most monthly users are also daily users",
-        "50%, exactly half of users are active every day",
-        "The ratio cannot be calculated without knowing weekly actives",
+        {
+          text: "Seven-day activation rates for mature signup cohorts",
+          feedback:
+            "Equal observation windows and a signup denominator separate activation from acquisition.",
+        },
+        {
+          text: "Total first actions in each calendar week",
+          feedback:
+            "More signups can lift counts even if the activation rate falls.",
+        },
+        {
+          text: "Daily active users divided by monthly active users",
+          feedback:
+            "This measures usage frequency across the user base, including existing users.",
+        },
+        {
+          text: "Average time to first action among users who finish",
+          feedback: "This excludes everyone who never activates.",
+        },
       ],
       correct: 0,
-      explanation:
-        "DAU/MAU = 50,000 / 500,000 = 10%. This 'stickiness ratio' means the average user opens the app about 3 days per month (10% × 30 days). Social apps that people open daily can have very high DAU/MAU. Many consumer apps would be happy above 20%. What counts as good depends on how often the user's need comes up. A low ratio suggests users have no reason to return daily.",
     },
     {
       question:
-        "A PM is optimizing for 'number of messages sent per user.' What counter-metric should they also watch?",
+        "Last month 800 people joined. Of those, 200 returned on day 30 and 320 returned at least once during days 1–30. What is exact day-30 retention?",
       options: [
-        "Number of users who signed up this month",
-        "Time spent in the app",
-        "App store download count",
-        "Message reply rate and spam/block rate",
-      ],
-      correct: 3,
-      explanation:
-        "If you only optimize for messages sent, users might spam or send low-quality messages to inflate the number. Counter-metrics like reply rate (quality signal) and block/report rate (spam signal) prevent gaming and keep you focused on genuine engagement.",
-    },
-    {
-      question:
-        "A PM argues that tracking 'daily active users' is misleading because opening the app is not the same as getting value. They propose switching to 'sessions completed per week.' What PM principle does this illustrate?",
-      options: [
-        "Revenue should always be the primary metric",
-        "Measuring the action that most directly connects to user value, not just presence",
-        "Weekly metrics are always better than daily metrics",
-        "Simplifying metrics to make them easier to communicate to stakeholders",
+        {
+          text: "75% using users absent on day 30",
+          feedback: "That is the complement of the requested retention rate.",
+        },
+        {
+          text: "25% using day-30 returns over signups",
+          feedback:
+            "Divide the 200 who returned on the specified day by all 800 signups.",
+        },
+        {
+          text: "40% using any return in the first month",
+          feedback:
+            "This counts a return on day one even if the user never came back.",
+        },
+        {
+          text: "62.5% using day-30 returns among returners",
+          feedback:
+            "This removes 480 signups from the denominator and inflates retention.",
+        },
       ],
       correct: 1,
-      explanation:
-        "Opening an app does not equal getting value from it. A metric like 'sessions completed' is directly tied to the user outcome. Great PMs identify the metric most tightly linked to genuine value delivery, not just presence.",
+    },
+    {
+      question:
+        "A news app sends more alerts. Opens rise, but the team worries readers will mute future alerts. Which guardrail fits?",
+      options: [
+        {
+          text: "Share of alerts that reach a device",
+          feedback:
+            "Delivery failures describe infrastructure and can miss user opt-outs.",
+        },
+        {
+          text: "Share of alert recipients opting out",
+          feedback:
+            "This measures the specific harm among people exposed to the change.",
+        },
+        {
+          text: "Average opens per delivered notification",
+          feedback:
+            "A high open rate can coexist with more people muting the channel.",
+        },
+        {
+          text: "Weekly active readers across all platforms",
+          feedback:
+            "Overall reach mixes recipients with readers who received no alerts.",
+        },
+      ],
+      correct: 1,
+    },
+    {
+      question:
+        "Overall checkout conversion fell. Both mobile and desktop conversion stayed flat. Tracking is unchanged. What should you inspect next?",
+      options: [
+        {
+          text: "The average order value by device type",
+          feedback:
+            "Order value changes revenue per purchase without changing how visits convert.",
+        },
+        {
+          text: "The median checkout duration on desktop",
+          feedback:
+            "Timing may explain friction within desktop, where conversion stayed flat.",
+        },
+        {
+          text: "The number of new products listed this week",
+          feedback:
+            "Catalog size cannot explain the aggregate change without a link to traffic mix.",
+        },
+        {
+          text: "The share of visits on each device",
+          feedback:
+            "More traffic on the lower-converting device can reduce the weighted average.",
+        },
+      ],
+      correct: 3,
+    },
+    {
+      question:
+        "A team needs to decide which onboarding step to fix. Which report gives the clearest starting point?",
+      options: [
+        {
+          text: "Average onboarding time for successful users",
+          feedback: "The people who abandon the flow never enter this average.",
+        },
+        {
+          text: "Weekly counts of completed onboarding flows",
+          feedback:
+            "Completion counts hide both entry volume and where users leave.",
+        },
+        {
+          text: "Monthly signups by acquisition channel",
+          feedback:
+            "Signups measure entry volume but reveal nothing about later steps.",
+        },
+        {
+          text: "Step-level drop-off by acquisition source",
+          feedback:
+            "This locates where different groups leave and helps target follow-up research.",
+        },
+      ],
+      correct: 3,
     },
   ],
   resources: [

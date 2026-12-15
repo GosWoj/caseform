@@ -1,6 +1,7 @@
 export interface TopicProgress {
   done?: boolean;
   draft?: string;
+  alternateDrafts?: string[];
   ratings?: Record<number, number>;
   remaining?: number;
   points?: number;

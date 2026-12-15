@@ -10,6 +10,9 @@ test("separate tabs preserve drafts, bookmarks and theme", async ({
   await Promise.all([page.goto(spotify), other.goto("/")]);
   await page.fill("textarea", "First draft");
   await other.getByLabel("Toggle theme").click();
+  await expect(page.locator("html")).toHaveClass("dark");
+  await page.reload();
+  await expect(page.locator("textarea")).toHaveValue("First draft");
   await Promise.all([
     page.fill("textarea", "Updated draft"),
     other.getByLabel("Save Spotify case").click(),
@@ -90,10 +93,15 @@ test("incorrect answers show feedback and a retry replaces the score", async ({
   await page.goto("/#" + lesson.id);
   for (const retry of [false, true]) {
     for (const q of lesson.quiz) {
+      const picked =
+        q.options[retry ? q.correct : (q.correct + 1) % q.options.length];
       await page
-        .locator(".option")
-        .nth(retry ? q.correct : (q.correct + 1) % q.options.length)
+        .getByRole("button", { name: picked.text, exact: true })
         .click();
+      await expect(page.locator("#question p")).toContainText(picked.feedback);
+      await page.locator("#question summary").click();
+      for (const opt of q.options)
+        await expect(page.locator("#question")).toContainText(opt.feedback);
       await expect(page.locator("#question p")).toContainText(
         retry ? "Correct!" : "Incorrect.",
       );
@@ -171,17 +179,34 @@ test("export and restore a real backup, reject malformed input", async ({
   page.once("dialog", (dialog) => dialog.accept());
   await page.locator("#backup").setInputFiles(path);
   await expect(page.locator("#toast")).toHaveText("Progress restored.");
-  await page
-    .locator("#backup")
-    .setInputFiles({
-      name: "broken.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(
-        '{"days":[],"daily":{},"records":{"bad":{"points":"HTML"}}}',
-      ),
-    });
+  await page.locator("#backup").setInputFiles({
+    name: "broken.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      '{"days":[],"daily":{},"records":{"bad":{"points":"HTML"}}}',
+    ),
+  });
   await expect(page.locator("#toast")).toContainText("Invalid backup");
   await page.reload();
   await page.click("article a");
   await expect(page.locator("textarea")).toHaveValue("<b>My reasoning</b>");
+});
+test("overlapping edits preserve both answers after a reload", async ({
+  page,
+  context,
+}) => {
+  const other = await context.newPage();
+  await Promise.all([page.goto(spotify), other.goto(spotify)]);
+  await page.locator("textarea").focus();
+  await other.fill("textarea", "<b>Other version</b>");
+  await expect(page.locator("#draft-notice")).toContainText("Another tab");
+  await page.fill("textarea", "My version");
+  await expect(page.locator("#draft-notice")).toBeEmpty();
+  await page.reload();
+  await expect(page.locator("textarea")).toHaveValue("My version");
+  await page.locator("#versions summary").click();
+  await expect(page.locator("#versions .pre")).toHaveText(
+    "<b>Other version</b>",
+  );
+  await expect(page.locator("#versions b")).toHaveCount(0);
 });
