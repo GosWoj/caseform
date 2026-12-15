@@ -1,6 +1,8 @@
 # Caseform
 
-Practice product management interviews with 15 cases, seven lessons and 35 quiz questions. The app runs in the browser without an account or API key.
+[Open Caseform on GitHub Pages](https://goswoj.github.io/product-manager-case-studies/)
+
+Practice product management interviews with case studies, lessons and quizzes. The app runs in the browser without an account or API key.
 
 ## Development
 
@@ -18,15 +20,22 @@ Open http://localhost:3000. Run `npm run build` to type-check the project and cr
 ## Tests
 
 - `npm test` runs Vitest checks for the curriculum, progress storage, streaks and rubric scoring.
-- `npm run test:e2e` builds the site and runs Playwright in Chromium across all cases, lessons and eight screen widths. The suite uses `CHROMIUM_PATH` or `/usr/bin/chromium` when available. Otherwise run `npx playwright install chromium` first.
+- Run `npx playwright install chromium firefox webkit` once. On Linux, add `--with-deps` to install system libraries.
+- `npm run test:e2e` builds the site and runs Playwright in Chromium, Firefox and WebKit. The suite covers the curriculum, keyboard navigation, automated accessibility checks with axe, responsive layouts, timers, multiple tabs and backup recovery. Use `npm run test:e2e -- --project=webkit` to run a single engine.
+
+GitHub Actions runs the build, unit tests and browser tests on pull requests. Pushes to `main` deploy the production build to GitHub Pages.
+
+## Editing the curriculum
+
+Each case and lesson has its own file in `src/curriculum/`. Register new topics in `src/curriculum/index.ts`. Keep each topic ID stable because links and saved progress use it. A case's `position` controls its display order. The app counts cases, lessons and quiz questions from the curriculum.
 
 ## Practice
 
-The Practice tab shows all 15 cases. Search, save a case or select a skill, industry and time limit. The optional timer pauses when you leave a case. Your answer stays editable after time expires. Compare your reasoning with the model answer and rate each dimension from 1 to 3. Complete the case after writing an answer and rating every dimension. Editing a completed answer reopens it for review.
+The Practice tab shows all cases. Search, save a case or select a skill, industry and time limit. The optional timer pauses when you leave a case. Your answer stays editable after time expires. Compare your reasoning with the model answer and rate each dimension from 1 to 3. Complete the case after writing an answer and rating every dimension. Editing a completed answer reopens it for review.
 
-Learn includes seven lessons, 35 questions, a rotating daily question and additional resources. Completing a case or answering a quiz question contributes to the streak. Progress shows current self-assessments and the most recent completed quiz scores.
+Learn includes lessons, quizzes, a rotating daily question and additional resources. Completing a case or answering a quiz question contributes to the streak. Progress shows current self-assessments and the most recent completed quiz scores.
 
-All data stays in local storage for this browser and origin. Clearing site data removes it. Progress exports a readable JSON copy including drafts. Export is for your records only. External reading links open third-party sites.
+All data stays in local storage for this browser and origin. Clearing site data removes it. In Progress, choose Export to download a JSON backup including drafts. Choose Restore and confirm to replace the current progress with a backup. Tabs share changes. If two tabs edit the same draft, the last save wins. External reading links open third-party sites.
 
 ## Third-party notices
 

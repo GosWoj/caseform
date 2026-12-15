@@ -6,33 +6,6 @@ export interface TopicProgress {
   points?: number;
   saved?: boolean;
 }
-export interface Progress {
-  records: Record<string, TopicProgress>;
-  days: string[];
-  daily: Record<string, number>;
-  dark?: boolean;
-}
-export function loadProgress(read: () => string | null): Progress {
-  try {
-    const raw = read();
-    if (raw) {
-      const value = JSON.parse(raw);
-      if (
-        value &&
-        Array.isArray(value.days) &&
-        isMap(value.records) &&
-        isMap(value.daily)
-      )
-        return value;
-    }
-  } catch {
-    /* Storage may be disabled or contain invalid JSON. */
-  }
-  return { records: {}, days: [], daily: {} };
-}
-function isMap(value: unknown) {
-  return !!value && typeof value === "object" && !Array.isArray(value);
-}
 export function dateKey(offset = 0, now = new Date()) {
   const d = new Date(now);
   d.setDate(d.getDate() - offset);

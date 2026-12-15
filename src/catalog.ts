@@ -1,35 +1,16 @@
-import { CASEFORM_DATA } from "./data";
+import spotify, { feature } from "./curriculum/cases/case-study-spotify";
+import { CASEFORM_DATA } from "./curriculum";
 const topics = CASEFORM_DATA.levels.flatMap((l) =>
-  l.topics.map((t) => ({ ...t, level: l.title })),
+  l.topics.map((t) => ({ ...t, level: l.title, levelId: l.id })),
 );
-export const lessons = topics.filter((t) => t.lesson !== undefined);
-const meta = [
-  ["Spotify", "Discover Weekly engagement drop", "Root cause"],
-  ["LinkedIn", "Design for job seekers", "Product design"],
-  ["Chess.com", "Daily puzzle completion drop", "Root cause"],
-  ["FotMob", "Keeping fans engaged between games", "Product design"],
-  ["Cricbuzz", "Three features, one team", "Prioritization"],
-  ["Flipkart", "Defining success for Flipkart", "Metrics"],
-  ["Swiggy", "Order cancellations spike", "Root cause"],
-  ["Notion", "New user onboarding drop-off", "Product design"],
-  ["Revolut", "Choosing the next banking feature", "Prioritization"],
-  ["Zalando", "Responding to a new competitor", "Strategy"],
-  ["Slack", "Turning workspaces into teams", "Growth"],
-  ["Netflix", "A cheaper subscription tier", "Strategy"],
-  ["Airbnb", "Reducing misleading listings", "Product design"],
-  ["Google Maps", "Testing route recommendations", "Experimentation"],
-  ["Figma", "Improving plugin quality", "Strategy"],
-];
+export const lessons = topics.filter((t) => "lesson" in t);
 export const cases = topics
-  .filter((t) => t.scenario !== undefined)
-  .map((t, j) => {
-    const [brand, name, skill] = meta[j];
-    return { ...t, brand, name, skill, j, minutes: parseInt(t.duration) + 5 };
-  });
-export const order = [0, 12, 11, 7, 1, 13, 10, 14, 8, 2, 5, 6, 9, 3, 4].map(
-  (i) => cases[i],
-);
-
+  .filter((t) => "scenario" in t)
+  .map((t) => ({ ...t, minutes: Number(t.duration.match(/(\d+) min$/)?.[1]) }));
+export const order = [...cases].sort((a, b) => a.position - b.position);
+export const featured = cases.find((t) => t.id === spotify.id);
+export { feature };
+export const skills = [...new Set(cases.map((t) => t.skill))];
 export type PracticeCase = (typeof cases)[number];
 export type Lesson = (typeof lessons)[number];
 export type Question = Lesson["quiz"][number];
