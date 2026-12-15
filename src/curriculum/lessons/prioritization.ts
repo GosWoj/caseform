@@ -55,66 +55,137 @@ export default {
   quiz: [
     {
       question:
-        "Feature A has: Reach=1,000/month, Impact=2, Confidence=80%, Effort=1 month. Feature B has: Reach=500/month, Impact=3, Confidence=100%, Effort=2 months. Which has a higher RICE score?",
+        "Two projects have equal impact per user. A reaches 600 people at 50% confidence for two person-months. B reaches 400 at 90% for three. What does RICE favor?",
       options: [
-        "Feature A: RICE = 1,600; Feature B: RICE = 750. Feature A wins",
-        "Feature B wins — higher impact (3) and full confidence outweigh Feature A's larger reach",
-        "Feature B: RICE = 1,500; Feature A: RICE = 1,600. Feature A wins by a slim margin",
-        "Both are equal when rounded to the nearest hundred",
-      ],
-      correct: 0,
-      explanation:
-        "Feature A: (1,000 × 2 × 0.8) / 1 = 1,600. Feature B: (500 × 3 × 1.0) / 2 = 750. Feature A wins despite lower individual impact because it reaches more people and requires less effort. RICE is about expected value per unit of investment.",
-    },
-    {
-      question:
-        "A stakeholder insists that a niche feature should be 'Must Have' in MoSCoW because it's important to one key client. What should a PM do?",
-      options: [
-        "Agree, customer requests should always be Must Have",
-        "Accept it as Must Have but add extra time to the sprint",
-        "Push back by asking whether this is truly essential for the product to function or for broader user value",
-        "Escalate to the CEO to decide",
-      ],
-      correct: 2,
-      explanation:
-        "'Must Have' should mean 'the product cannot launch or function without this', not 'this is important to someone.' A niche request from one client is typically a Should Have or Could Have. MoSCoW only works if Must Haves are kept to a genuine minimum.",
-    },
-    {
-      question:
-        "A team uses a 2×2 Impact/Effort matrix and identifies a 'low impact, low effort' feature. What should they do?",
-      options: [
-        "Build it immediately, low effort means low risk",
-        "Discard it entirely, low impact work should never be done",
-        "Move it to 'Must Have' since it won't take long",
-        "Make it a stretch goal, do it if bandwidth allows, but don't prioritize it",
+        {
+          text: "A because its raw reach is 50% larger than B’s",
+          feedback:
+            "Reach alone ignores both uncertainty and the cost of delivery.",
+        },
+        {
+          text: "B because its higher confidence outweighs the smaller audience",
+          feedback:
+            "Confidence offsets the reach gap before accounting for B’s higher effort.",
+        },
+        {
+          text: "B because its weighted reach is 360 versus 300",
+          feedback:
+            "This correctly adjusts for confidence but leaves effort out of the comparison.",
+        },
+        {
+          text: "A leads with 150 weighted users per person-month versus 120 for B",
+          feedback:
+            "Multiply reach by confidence and divide by effort. Equal impact cancels out.",
+        },
       ],
       correct: 3,
-      explanation:
-        "Low impact, low effort features are 'fill-ins', fine to build when there's truly nothing more important, but they shouldn't displace high-impact work. They're not worth zero, but they shouldn't be prioritized over quick wins or big bets.",
     },
     {
-      question: "What is the primary weakness of the RICE scoring framework?",
+      question:
+        "A low-reach export fix is required for a signed launch commitment. A popular search upgrade scores higher on RICE. Missing the commitment blocks launch. What should you do?",
       options: [
-        "It requires too much engineering input to calculate",
-        "The inputs (especially Impact and Confidence) are subjective estimates that can be gamed",
-        "It doesn't account for revenue potential",
-        "It can only be used for features affecting more than 1,000 users",
+        {
+          text: "Deliver search first and revisit export after launch",
+          feedback:
+            "That plan assumes launch can happen without the required fix.",
+        },
+        {
+          text: "Increase the export reach estimate until it ranks first",
+          feedback:
+            "Changing the inputs hides the real reason for the decision.",
+        },
+        {
+          text: "Reserve time for the fix, then rank other projects",
+          feedback:
+            "A binding launch condition limits which plans are feasible.",
+        },
+        {
+          text: "Split capacity evenly between search and export",
+          feedback:
+            "Equal allocation gives no assurance the blocking fix will finish on time.",
+        },
+      ],
+      correct: 2,
+    },
+    {
+      question:
+        "A team uses HEART to assess whether users can recover a forgotten password. Which measure best captures task success?",
+      options: [
+        {
+          text: "Satisfaction with the wording of the reset email",
+          feedback:
+            "This measures sentiment about the email rather than recovery completion.",
+        },
+        {
+          text: "Share of resets ending in a successful login",
+          feedback: "This follows the user through the actual recovery goal.",
+        },
+        {
+          text: "Average number of reset requests per user",
+          feedback:
+            "Repeated attempts may signal friction, so more requests are ambiguous.",
+        },
+        {
+          text: "Share of users opening the reset email",
+          feedback:
+            "Opening a message is only one step in the recovery process.",
+        },
       ],
       correct: 1,
-      explanation:
-        "RICE's power is also its weakness: the numbers feel precise, but Impact and Confidence are subjective estimates. Teams can unconsciously inflate scores for features they're already excited about. RICE should be treated as a decision-aid, not a decision-maker.",
     },
     {
-      question: "The HEART framework's 'Task Success' dimension measures:",
+      question:
+        "A client needs monthly reports. An automated scheduler saves hours, but staff can send reports manually for the first release. The benefit is important. Where does scheduling fit in MoSCoW?",
       options: [
-        "The efficiency, effectiveness, and error rate of users completing key tasks",
-        "Whether users complete onboarding within 24 hours",
-        "How many tasks are completed per session",
-        "Whether users successfully refer friends after completing a task",
+        {
+          text: "Must have because reports are part of the agreement",
+          feedback:
+            "The agreement requires reports. It does not specify automated delivery.",
+        },
+        {
+          text: "Should have because a workable fallback exists",
+          feedback:
+            "The feature matters, yet the manual route lets the release meet its goal.",
+        },
+        {
+          text: "Won’t have because the first release has a manual process",
+          feedback:
+            "A fallback does not mean the team has agreed to exclude automation from scope.",
+        },
+        {
+          text: "Could have because staff can cover the task",
+          feedback:
+            "A fallback reduces urgency, but the stated time savings make this more than a minor convenience.",
+        },
       ],
-      correct: 0,
-      explanation:
-        "Task Success measures usability: can users actually complete the tasks your product is designed for? Metrics include completion rate, time-on-task, and error rate. A task that most users fail or struggle with signals a UX problem regardless of other HEART dimensions.",
+      correct: 1,
+    },
+    {
+      question:
+        "A promising feature sits in the high-impact, high-effort quadrant. Its impact depends on one untested assumption. What should you fund first?",
+      options: [
+        {
+          text: "A full build to capture the projected upside",
+          feedback:
+            "The estimate rests on a premise that could invalidate the investment.",
+        },
+        {
+          text: "A detailed engineering estimate for the entire project",
+          feedback:
+            "Cost precision adds little when customer demand is the main uncertainty.",
+        },
+        {
+          text: "A small pilot that tests the critical assumption",
+          feedback:
+            "The pilot buys evidence before the team commits significant capacity.",
+        },
+        {
+          text: "A cheaper feature with a more certain but small return",
+          feedback:
+            "That secures a quick win but leaves the larger opportunity unexamined.",
+        },
+      ],
+      correct: 2,
     },
   ],
   resources: [

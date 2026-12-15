@@ -34,67 +34,136 @@ export default {
   quiz: [
     {
       question:
-        "Your team runs an A/B test on a new checkout flow. After 3 days, the variant is showing +8% conversion. Should you ship it?",
+        "A fixed-sample test needs 20,000 users and two full weeks. After three days, p = 0.03. No safety limits have been breached. What should you do?",
       options: [
-        "Yes, an 8% improvement is significant and you should move fast",
-        "No, you should wait for statistical significance and the pre-determined sample size before concluding",
-        "Yes, 3 days is enough time to account for weekly user behavior patterns",
-        "No, any change to checkout requires a minimum 30-day test by industry standard",
-      ],
-      correct: 1,
-      explanation:
-        "Stopping early ('peeking') is one of the most common A/B testing mistakes. Results after 3 days may not be statistically significant, and early positive signals often regress. Always run tests for the pre-determined duration and required sample size.",
-    },
-    {
-      question: "What does a p-value of 0.03 mean in an A/B test?",
-      options: [
-        "There is a 3% chance the variant is better than the control",
-        "The test has 3% more statistical power than needed",
-        "The variant improved the metric by 3%",
-        "There is a 3% chance of seeing this result (or more extreme) if there were actually no difference",
+        {
+          text: "Stop when the result stays significant for two days",
+          feedback:
+            "This adds an unplanned stopping rule and still misses the full weekly cycle.",
+        },
+        {
+          text: "Increase the sample until the lift stabilizes",
+          feedback:
+            "A moving endpoint changes the test design in response to observed results.",
+        },
+        {
+          text: "Stop now because the result crossed 0.05",
+          feedback:
+            "Repeated opportunities to stop on a favorable result increase false positives.",
+        },
+        {
+          text: "Continue until both planned conditions are met",
+          feedback:
+            "The original stopping rule accounts for sample size and weekly patterns.",
+        },
       ],
       correct: 3,
-      explanation:
-        "A p-value of 0.03 means: if the null hypothesis (no real difference) were true, you'd only observe a difference this large by random chance 3% of the time. At a 0.05 threshold, this is statistically significant, but remember, significance doesn't equal practical importance.",
     },
     {
       question:
-        "You change the button text, color, AND position all at once in an A/B test, and the variant wins. What's the problem?",
+        "A shared workspace shows one dashboard to all members. Changes by one member affect everyone. How should you assign variants to limit spillover?",
       options: [
-        "You can't determine which specific change caused the improvement, it could be any of the three",
-        "You violated statistical independence by changing three variables",
-        "The test will be considered invalid by most analysis tools",
-        "There is no problem, the variant won, so ship it",
+        {
+          text: "Randomize members and compare individual outcomes",
+          feedback:
+            "Members in opposite groups can still change each other’s shared dashboard.",
+        },
+        {
+          text: "Randomize visits and compare each session",
+          feedback:
+            "The same team can encounter both designs and carry effects across sessions.",
+        },
+        {
+          text: "Assign large teams to treatment and small teams to control",
+          feedback: "Team size would be confounded with the dashboard design.",
+        },
+        {
+          text: "Randomize workspaces and analyze by workspace",
+          feedback:
+            "This keeps collaborators in one variant and respects the unit of assignment.",
+        },
       ],
-      correct: 0,
-      explanation:
-        "Changing multiple variables at once is a multivariate test, not a clean A/B test. You can't isolate which variable drove the result. If you want to learn what works (not just win this one test), change one variable at a time.",
+      correct: 3,
     },
     {
       question:
-        "A new feature gets +40% engagement in its first week, then drops back to baseline in week 3. This is most likely:",
+        "A checkout test raises conversion by 3% but breaches a pre-agreed refund limit. The effect is reliable. What should the team do?",
       options: [
-        "A successful test, the feature worked and then users normalized",
-        "Statistical noise, the initial result was a false positive",
-        "A novelty effect, users engaged with something new, but it didn't provide lasting value",
-        "A sign the feature needs more users to achieve significance",
-      ],
-      correct: 2,
-      explanation:
-        "The novelty effect is real: users engage with new things just because they're new, not because they're valuable. This is why A/B tests should run long enough for novelty to wear off, typically 2-4 weeks for most consumer products.",
-    },
-    {
-      question:
-        "A PM wants to test whether a 20% price increase affects conversion. The current monthly traffic is 500 users. What's the key concern?",
-      options: [
-        "A price increase test requires regulatory approval",
-        "500 users is likely too small to detect a meaningful difference within a reasonable time frame",
-        "Price tests should only be run on premium users, not all users",
-        "The test should be run for exactly 14 days to avoid novelty effects",
+        {
+          text: "Report purchases before refunds as the primary result",
+          feedback: "Gross purchases conceal the reason the guardrail was set.",
+        },
+        {
+          text: "Pause the rollout and investigate the extra refunds",
+          feedback:
+            "The guardrail identifies harm the conversion metric misses.",
+        },
+        {
+          text: "Ship to all users and monitor next month’s refunds",
+          feedback:
+            "A known breach makes broader exposure hard to justify without investigation.",
+        },
+        {
+          text: "Extend the test to narrow the conversion estimate",
+          feedback:
+            "A more precise conversion estimate does not resolve the refund problem.",
+        },
       ],
       correct: 1,
-      explanation:
-        "Statistical power requires sufficient sample size. With 500 monthly users, detecting a meaningful change in conversion rate (say 5%) would require many months of testing, far too slow to be practical. Small-volume products should use qualitative methods (user interviews, surveys) rather than A/B tests.",
+    },
+    {
+      question:
+        "A test estimates a 1% lift with a 95% confidence interval from −4% to +6%. A 3% lift would justify shipping. What can you conclude?",
+      options: [
+        {
+          text: "The variants perform equally for practical purposes",
+          feedback:
+            "Equivalence would require ruling out material differences in both directions.",
+        },
+        {
+          text: "The effect is too small to justify another study",
+          feedback:
+            "The point estimate is small, but the interval still includes meaningful gains.",
+        },
+        {
+          text: "The data allow both harm and a worthwhile gain",
+          feedback:
+            "The interval spans negative values and gains above the business threshold.",
+        },
+        {
+          text: "A positive estimate establishes a small improvement",
+          feedback:
+            "Sampling uncertainty still allows a decline in performance.",
+        },
+      ],
+      correct: 2,
+    },
+    {
+      question:
+        "A B2B tool has 30 customers. The team needs to learn why admins abandon a complex setup step. Which approach gives the fastest useful evidence?",
+      options: [
+        {
+          text: "Split customers evenly between two new setups",
+          feedback:
+            "A small comparison has limited precision and does little to explain behavior.",
+        },
+        {
+          text: "Survey admins about which redesign looks simpler",
+          feedback:
+            "Visual preference can differ from what people can complete unaided.",
+        },
+        {
+          text: "Observe admins as they attempt setup and describe obstacles",
+          feedback:
+            "Observation exposes the source of confusion even with few participants.",
+        },
+        {
+          text: "Compare setup completion before and after a redesign",
+          feedback:
+            "A change in completion may reflect customer mix and leaves the mechanism unclear.",
+        },
+      ],
+      correct: 2,
     },
   ],
   resources: [

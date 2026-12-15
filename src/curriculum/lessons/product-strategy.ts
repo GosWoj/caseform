@@ -37,67 +37,137 @@ export default {
   quiz: [
     {
       question:
-        "A product team's strategy statement reads: 'We will grow to $50M ARR by Q4 next year.' What is wrong with this?",
+        "A small invoicing tool loses freelancers because irregular billing takes too much setup. Which guiding policy addresses that diagnosis?",
       options: [
-        "The target is too ambitious for a single year",
-        "ARR is a lagging metric that shouldn't appear in product strategy",
-        "This is a goal, not a strategy, it states where you want to go but not how or why",
-        "Strategies should be set for 3-5 year horizons, not 12 months",
-      ],
-      correct: 2,
-      explanation:
-        "Rumelt's key insight: strategy is the logic of how you'll win, not just where you want to end up. '$50M ARR' is a financial target. A strategy would say: 'Given that SMB customers churn due to poor onboarding, we'll invest in high-touch activation to reduce churn by 20% and expand via account expansion.'",
-    },
-    {
-      question:
-        "Spotify's decision to expand into podcasts and audiobooks is best described as:",
-      options: [
-        "A tactical product decision to add new content types",
-        "A response to Apple Podcasts' market dominance",
-        "A way to improve Spotify's North Star metric of time spent listening",
-        "A strategic move to reduce dependence on record labels and own a broader audio platform",
-      ],
-      correct: 3,
-      explanation:
-        "This is a strategic move, not just a feature add. Spotify was heavily dependent on the major record labels for licensing. By expanding to podcasts (which they can own the distribution of) and audiobooks, they diversified their content moat and reduced leverage the labels had over them.",
-    },
-    {
-      question: "LinkedIn's primary competitive moat is best described as:",
-      options: [
-        "Its user interface and design quality",
-        "Network effects, the value of LinkedIn grows as more professionals join, making the data and connections increasingly irreplaceable",
-        "Its brand recognition among job seekers",
-        "Its recommendation algorithm for job matching",
+        {
+          text: "Ship invoice templates and reminders next quarter",
+          feedback:
+            "This lists deliverables before establishing a rule for choosing them.",
+        },
+        {
+          text: "Make variable billing easy for freelancers first",
+          feedback:
+            "This selects a customer and problem that can guide future choices.",
+        },
+        {
+          text: "Cut freelancer churn by half over the next year",
+          feedback:
+            "This sets a target without choosing how the product will compete.",
+        },
+        {
+          text: "Expand into payroll for larger finance teams",
+          feedback:
+            "A new segment leaves the diagnosed freelancer problem untouched.",
+        },
       ],
       correct: 1,
-      explanation:
-        "LinkedIn's moat is its professional network, 900M+ profiles connected to their work history, skills, and professional relationships. No competitor can replicate this without getting professionals to add their entire career history again, which they won't do if everyone is already on LinkedIn.",
     },
     {
       question:
-        "In Rumelt's strategy kernel, the 'Guiding Policy' element refers to:",
+        "A local marketplace grows more useful to buyers as more sellers join, which attracts more sellers. What makes this advantage durable?",
       options: [
-        "The overall approach or logic for addressing the diagnosed challenge",
-        "The specific actions the team will take this quarter",
-        "The company's mission statement and values",
-        "The compliance and legal policies that govern product decisions",
+        {
+          text: "Buyers face a high cost to transfer their purchase history",
+          feedback:
+            "Switching costs require evidence that leaving is costly for an individual.",
+        },
+        {
+          text: "Sellers trust the marketplace’s established reputation",
+          feedback:
+            "Brand can help, but trust does not explain the two-way increase in participation.",
+        },
+        {
+          text: "More buyers attract sellers who attract yet more buyers",
+          feedback:
+            "This feedback loop makes it harder for an empty rival marketplace to compete.",
+        },
+        {
+          text: "Higher order volume lowers payment processing fees",
+          feedback:
+            "That would be a scale economy. The scenario describes growing value to participants.",
+        },
+      ],
+      correct: 2,
+    },
+    {
+      question:
+        "A team promises the fastest setup for independent shops. Which roadmap choice best reinforces that promise?",
+      options: [
+        {
+          text: "Add advanced analytics for shops with a year of sales",
+          feedback: "Analytics helps established shops after the setup stage.",
+        },
+        {
+          text: "Import existing product lists from shop spreadsheets",
+          feedback:
+            "Reusing existing data removes a major setup task for the target shops.",
+        },
+        {
+          text: "Build approval workflows for multi-location retailers",
+          feedback:
+            "That serves larger organizations and adds complexity for independent shops.",
+        },
+        {
+          text: "Launch a rewards program for frequent shoppers",
+          feedback:
+            "Rewards may increase repeat purchases but do little to speed up setup.",
+        },
+      ],
+      correct: 1,
+    },
+    {
+      question:
+        "A rival launches a cheaper plan. Your customers say reliability drives renewals. Which evidence would most justify matching the price?",
+      options: [
+        {
+          text: "Customers switch over price despite equal reliability",
+          feedback:
+            "This isolates price as the reason customers switch when reliability is similar.",
+        },
+        {
+          text: "The rival’s pricing page receives more traffic",
+          feedback:
+            "Visits reveal interest without showing why paying customers leave.",
+        },
+        {
+          text: "The rival adds more features to its cheapest tier",
+          feedback:
+            "Feature count alone says little about what your customers value.",
+        },
+        {
+          text: "Several prospects ask sales for a larger discount",
+          feedback:
+            "Negotiating requests do not establish that price determines the purchase.",
+        },
       ],
       correct: 0,
-      explanation:
-        "The guiding policy is the bridge between diagnosis (what's the problem?) and coherent actions (what do we do?). It's the 'bet', the broad approach the team is committing to. Example: 'We will win by being the cheapest option' or 'We will win by being the best for power users, not beginners.'",
     },
     {
       question:
-        "A PM says: 'Our product strategy is to build great features for all user types, enterprise, SMB, and consumers, with the best UX in the market.' What is the strategic problem here?",
+        "A scheduling app serves clinics and salons. It chooses clinics because missed visits are costly. Which choice makes that strategy credible with a fixed budget?",
       options: [
-        "The strategy is too expensive to execute",
-        "Consumer and enterprise products need separate strategies",
-        "UX should not be part of a product strategy",
-        "It tries to do everything, which means it makes no hard choices and offers no real direction",
+        {
+          text: "Publish a roadmap listing every requested integration",
+          feedback:
+            "A comprehensive list avoids choosing which work to decline.",
+        },
+        {
+          text: "Set an ambitious growth target for the clinic segment",
+          feedback:
+            "A target names the destination but leaves resource choices unresolved.",
+        },
+        {
+          text: "Split development evenly to protect both customer groups",
+          feedback:
+            "Equal allocation weakens the stated priority under a fixed budget.",
+        },
+        {
+          text: "Fund clinic reminders and postpone salon campaigns",
+          feedback:
+            "The resource trade-off commits the team to the chosen segment and problem.",
+        },
       ],
       correct: 3,
-      explanation:
-        "A strategy that tries to serve everyone equally, in every segment, with no focus, is actually no strategy, it's just a list of aspirations. Real strategy means choosing what you will NOT do. Trying to win with enterprise, SMB, and consumers simultaneously usually results in a mediocre product for all three.",
     },
   ],
   resources: [

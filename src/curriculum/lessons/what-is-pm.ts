@@ -38,68 +38,136 @@ export default {
   quiz: [
     {
       question:
-        "A PM is often described as the 'CEO of the product.' What does this mean in practice?",
+        "A retailer asks for a stock dashboard. You have one sprint and no evidence about the problem. What should you do first?",
       options: [
-        "They own the product vision and outcomes, but lead through influence rather than authority",
-        "They have authority to hire and fire engineers on their team",
-        "They report directly to the CEO and make all final product decisions",
-        "They manage the budget for the product team",
-      ],
-      correct: 0,
-      explanation:
-        "PMs 'own' the product in the sense of accountability for outcomes, but they have no direct authority over engineers or designers. They must lead through credibility, data, and clear communication, hence the 'influence without authority' challenge.",
-    },
-    {
-      question:
-        "Which of the following best describes the difference between a Product Manager and a Project Manager?",
-      options: [
-        "Product Managers focus on technical implementation; Project Managers focus on user needs",
-        "Product Managers decide what to build and why; Project Managers ensure it gets delivered on time",
-        "Product Managers work at startups; Project Managers work at enterprises",
-        "There is no real difference, the titles are used interchangeably",
+        {
+          text: "Test a clickable inventory dashboard",
+          feedback:
+            "A prototype tests a proposed interface before you know which decision it should support.",
+        },
+        {
+          text: "Observe how managers handle a stockout today",
+          feedback:
+            "Seeing the actual decision reveals what information managers lack and when they need it.",
+        },
+        {
+          text: "Estimate the cost of real-time stock feeds",
+          feedback:
+            "A cost estimate matters once you know how fresh the data needs to be.",
+        },
+        {
+          text: "Survey managers on preferred dashboard charts",
+          feedback: "Chart preferences assume a dashboard solves the problem.",
+        },
       ],
       correct: 1,
-      explanation:
-        "A PM sets product direction (what and why). A Project Manager (PjM) manages timelines, resources, and delivery (when and how it gets done). In many companies both roles exist; in startups, one person often does both.",
     },
     {
       question:
-        "A PM at a food delivery app notices that 40% of users abandon the app after placing their first order. What should be their FIRST step?",
+        "Sales wants a reporting feature for one prospect. Support wants a fix for failed renewals. Both take a week. Your goal is to retain current customers. Which evidence matters most?",
       options: [
-        "Immediately redesign the post-order experience to add more features",
-        "Ask engineers to optimize the app's loading speed",
-        "Investigate why users are dropping off, through data analysis and user research",
-        "Launch a push notification campaign to bring users back",
+        {
+          text: "The number of tickets mentioning each request",
+          feedback:
+            "One customer can open many tickets, and a ticket need not imply churn.",
+        },
+        {
+          text: "How many renewals fail and go unrecovered",
+          feedback:
+            "This estimates preventable losses among existing customers.",
+        },
+        {
+          text: "How many competitors offer similar reports",
+          feedback:
+            "Competitive parity alone gives no estimate of cancellations avoided.",
+        },
+        {
+          text: "The annual value of the potential contract",
+          feedback:
+            "That measures new business and does not establish a retention benefit.",
+        },
+      ],
+      correct: 1,
+    },
+    {
+      question:
+        "Your team shipped easier onboarding. Which result best shows that new users now reach value sooner?",
+      options: [
+        {
+          text: "The share of users skipping the tutorial increased",
+          feedback:
+            "Skipping can mean confidence or confusion. It says little about project success.",
+        },
+        {
+          text: "More new users opened the project editor on day one",
+          feedback:
+            "Opening the editor shows intent. Users may still struggle to finish.",
+        },
+        {
+          text: "Median time to first project fell as completion held steady",
+          feedback:
+            "This measures time to a meaningful outcome and checks that slower users still finish.",
+        },
+        {
+          text: "Average time on the welcome screen fell by half",
+          feedback: "A faster first step can move delays to a later screen.",
+        },
       ],
       correct: 2,
-      explanation:
-        "Good PMs diagnose before prescribing. Before jumping to solutions, a PM must understand the root cause: Is it a bad experience? Unmet expectations? A competitor? Data and qualitative research answer these questions first.",
     },
     {
       question:
-        "A designer on your team disagrees with your decision to simplify a feature. How should a PM handle this?",
+        "Engineering wants a rewrite. Design wants a new flow. Both claim they can reduce failed uploads. How should the PM resolve the disagreement?",
       options: [
-        "Override the designer since PMs have final say on product decisions",
-        "Defer entirely to the designer since they're the UX expert",
-        "Escalate to the VP of Product to resolve the disagreement",
-        "Share the user data and business reasoning behind the decision, and listen to their concerns",
+        {
+          text: "Ask frequent uploaders to vote on the new flow",
+          feedback:
+            "A preference test misses people who gave up and cannot diagnose server failures.",
+        },
+        {
+          text: "Run a design review of the proposed retry flow",
+          feedback:
+            "A review can improve the interface while leaving the underlying failure untouched.",
+        },
+        {
+          text: "Compare engineering estimates for both proposals",
+          feedback:
+            "Effort helps rank viable fixes once the team knows the cause.",
+        },
+        {
+          text: "Review failure logs and watch users retry uploads",
+          feedback:
+            "These observations distinguish technical failures from confusing recovery steps.",
+        },
       ],
       correct: 3,
-      explanation:
-        "PMs lead through transparency and reasoning, not authority. Sharing your logic, user data, business goals, invites genuine debate and often surfaces better ideas. Overriding or ignoring silences talented teammates and erodes trust.",
     },
     {
       question:
-        "Instagram's PM decided to add Stories to the main Instagram app rather than building a separate app. What PM skill does this best illustrate?",
+        "A launch date is fixed. The full import tool will miss it, but a CSV version covers most pilot users. What should the PM do?",
       options: [
-        "Strategic product judgment, deciding what to build and where to build it",
-        "Technical architecture planning",
-        "Project management, coordinating a cross-functional team",
-        "User interface design",
+        {
+          text: "Move the pilot until every format is available",
+          feedback:
+            "This gives up a fixed date despite a useful smaller release.",
+        },
+        {
+          text: "Launch every file format with limited error handling",
+          feedback:
+            "A larger format list offers little value if users cannot recover failed imports.",
+        },
+        {
+          text: "Let each pilot customer choose a preferred format",
+          feedback:
+            "Collecting more preferences leaves the team without a feasible release scope.",
+        },
+        {
+          text: "Agree on a CSV pilot and identify who must wait",
+          feedback:
+            "This preserves the pilot goal and makes the scope trade-off explicit.",
+        },
       ],
-      correct: 0,
-      explanation:
-        "The decision to add Stories to Instagram (not a new app) was a strategic product call: leverage existing distribution, user habit, and trust rather than starting from zero. That's PM judgment, picking the right problem, right scope, right approach.",
+      correct: 3,
     },
   ],
   resources: [
