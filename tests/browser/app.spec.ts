@@ -1,3 +1,4 @@
+import { pilots, entries } from "../../src/curriculum/pilot";
 import { test, expect } from "@playwright/test";
 import { cases, lessons } from "../../src/catalog";
 
@@ -66,8 +67,12 @@ test("all case briefs, model answers, self-reviews and scores", async ({
     await expect(page.locator("#model")).toContainText(/.{30}/);
     await page.click(".editor .primary");
     await expect(page.locator("#finish")).toBeDisabled();
-    const strong = page.locator('input[value="3"]');
-    await expect(strong).toHaveCount(t.scenario.rubric.length);
+    const strong = page.locator(
+      pilots[t.id] ? 'input[data-check][value="2"]' : 'input[value="3"]',
+    );
+    await expect(strong).toHaveCount(
+      pilots[t.id] ? entries(pilots[t.id]).length : t.scenario.rubric.length,
+    );
     for (const option of await strong.all()) await option.check();
     await page.click("#finish");
     await expect(page.locator("#finish")).toHaveText("Completed");
@@ -80,7 +85,8 @@ test("all case briefs, model answers, self-reviews and scores", async ({
   await page.goto("/#case-study-spotify");
   await page.fill("textarea", "Updated");
   await page.click(".editor .primary");
-  await expect(page.locator("#finish")).toBeEnabled();
+  await expect(page.locator("#finish")).toBeDisabled();
+  await expect(page.locator("#score")).toContainText("0 of 10");
 });
 test("daily question and all lesson quizzes", async ({ page }) => {
   await page.goto("/#lessons");

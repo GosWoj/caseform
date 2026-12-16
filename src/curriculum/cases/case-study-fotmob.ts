@@ -6,7 +6,7 @@ export default {
   brand: "FotMob",
   name: "Keeping fans engaged between games",
   skill: "Product design",
-  logo: "",
+  logo: "fotmob.png",
   color: "#067448",
   position: 13,
   category: "Sports",

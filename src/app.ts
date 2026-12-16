@@ -2,6 +2,8 @@ import "./styles/base.pcss";
 import "./styles/library.pcss";
 import "./styles/practice.pcss";
 import "./styles/responsive.pcss";
+import "./styles/pilot.pcss";
+import { changeLevel, checkItem } from "./pages/workspace";
 import { $ } from "./components/ui";
 import { header } from "./components/header";
 import { toggleSave } from "./components/case-card";
@@ -82,6 +84,9 @@ document.addEventListener("click", (event) => {
     case "panel":
       switchPanel(index);
       break;
+    case "revise":
+      document.querySelector("textarea")?.focus();
+      break;
     case "finish":
       void finish();
       break;
@@ -119,6 +124,10 @@ document.addEventListener("input", ({ target }) => {
   }
 });
 document.addEventListener("change", ({ target }) => {
+  if (target instanceof HTMLSelectElement && target.id === "difficulty")
+    changeLevel(target.value);
+  if (target instanceof HTMLInputElement && target.dataset.check)
+    checkItem(target.dataset.check, Number(target.value));
   if (target instanceof HTMLInputElement && target.id === "backup")
     void importBackup(target, render);
   if (target instanceof HTMLInputElement && target.dataset.action === "rating")

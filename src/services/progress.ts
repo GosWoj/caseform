@@ -1,3 +1,5 @@
+import { validAttempt, validChecks } from "./assessment";
+import { levels } from "../curriculum/pilot";
 import type { TopicProgress } from "./scoring";
 export interface Progress {
   records: Record<string, TopicProgress>;
@@ -17,6 +19,16 @@ function validRecord(r: unknown): r is TopicProgress {
     map(r) &&
     Object.entries(r).every(([key, v]) => {
       switch (key) {
+        case "level":
+          return levels.some((l) => l === v);
+        case "checks":
+          return validChecks(v);
+        case "attempts":
+          return (
+            Array.isArray(v) &&
+            v.every(validAttempt) &&
+            new Set(v.map((a) => a.id)).size === v.length
+          );
         case "done":
         case "saved":
           return typeof v === "boolean";
@@ -106,6 +118,7 @@ export function mergeProgress(
       versions.add(target.draft);
     if (versions.size) target.alternateDrafts = [...versions];
     for (const key of [
+      "level",
       "draft",
       "done",
       "saved",
@@ -116,7 +129,32 @@ export function mergeProgress(
       if (r[key] === undefined) delete target[key];
       else Object.assign(target, { [key]: r[key] });
     }
+    // A review belongs to one draft. Never apply stale ratings to another answer.
+    if (r.attempts) {
+      const known = new Set(
+        [...(before.attempts ?? []), ...(target.attempts ?? [])].map(
+          (a) => a.id,
+        ),
+      );
+      for (const attempt of r.attempts)
+        if (!known.has(attempt.id)) (target.attempts ??= []).push(attempt);
+    }
     if (changed && !r.done && target.done) target.done = false;
+    if (r.checks && r.draft === target.draft) {
+      if (changed || r.level !== before.level) target.checks = {};
+      if (r.level === target.level)
+        for (const [id, n] of Object.entries(r.checks)) {
+          if (changed || r.level !== before.level || n !== before.checks?.[id])
+            (target.checks ??= {})[id] = n;
+        }
+    }
+    if (
+      r.checks &&
+      (target.draft !== r.draft || target.level !== r.level) &&
+      r.done !== before.done
+    )
+      target.done = latest.records[id]?.done;
+
     for (const [i, n] of Object.entries(r.ratings ?? {}))
       if (n !== before.ratings?.[+i]) (target.ratings ??= {})[+i] = n;
     if (Object.keys(target).length) merged.records[id] = target;

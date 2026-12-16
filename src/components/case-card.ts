@@ -6,7 +6,9 @@ export const inProgress = (t: PracticeCase) =>
   !!(rec(t).draft?.trim() || rec(t).ratings || rec(t).remaining != null);
 export function logo(t: PracticeCase) {
   const { logo: file, color } = t;
-  return `<span class="logo logo-${file}" style="--brand:${color}">${file ? icon(file, 25) : t.brand[0]}</span>`;
+  if (file.includes("."))
+    return `<span aria-hidden="true" class="logo logo-${file.split(".")[0]}"><img src="assets/${file}" alt=""></span>`;
+  return `<span aria-hidden="true" class="logo logo-${file}" style="--brand:${color}">${icon(file, 25)}</span>`;
 }
 export function bookmark(t: PracticeCase) {
   return `<button aria-label="Save ${t.brand} case" aria-pressed="${!!rec(t).saved}" class="bookmark" data-action="bookmark" data-id="${t.id}">${icon("bookmark", 20)}</button>`;
