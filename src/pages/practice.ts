@@ -6,6 +6,7 @@ import {
   featured,
   type PracticeCase,
 } from "../catalog";
+import { pilots } from "../curriculum/pilot";
 import { rec } from "../services/storage";
 import { $, icon, escapeText } from "../components/ui";
 import { card, inProgress } from "../components/case-card";
@@ -27,6 +28,10 @@ export function home() {
  <button class="random" data-action="randomCase">${icon("shuffle")} Random case</button></div></section>`
       : ""
   }
+ <div class="pilot-links"><b>Guided self-review</b>${cases
+   .filter((t) => pilots[t.id])
+   .map((t) => `<a href="#${t.id}">${t.brand} ↗</a>`)
+   .join("")}</div>
  <div class="line heading"><h2>Case library <span id="count"></span></h2>
  <div class="tools"><label>${icon("search")}<input type="search" aria-label="Search cases" placeholder="Search cases..." value="${escapeText(search)}" data-action="search"></label><button class="border" id="filter" data-action="filters"></button></div></div>
  <div class="tabs"></div><div class="grid" id="cards"></div>`;

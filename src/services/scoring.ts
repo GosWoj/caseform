@@ -1,4 +1,9 @@
+import type { Attempt, Checks } from "./assessment";
+import type { Level } from "../curriculum/pilot";
 export interface TopicProgress {
+  attempts?: Attempt[];
+  checks?: Checks;
+  level?: Level;
   done?: boolean;
   draft?: string;
   alternateDrafts?: string[];

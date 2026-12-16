@@ -29,9 +29,17 @@ GitHub Actions runs the build, unit tests and browser tests on pull requests. Pu
 
 Each case and lesson has its own file in `src/curriculum/`. Register new topics in `src/curriculum/index.ts`. Keep each topic ID stable because links and saved progress use it. A case's `position` controls its display order. The app counts cases, lessons and quiz questions from the curriculum.
 
+## Self-review pilot
+
+Spotify, Google Maps and Airbnb share five skills. Guided adds a starting point, Standard shows the original task and Advanced adds a constraint. Each case has ten checks. Yes earns two points, Partial one and No zero. Feedback uses the learner’s selections. The app does not analyse answer text or predict interview readiness.
+
+Submitting saves a copy of the answer, difficulty, time of submission and checklist. Editing an answer clears the current checks and keeps submitted attempts. Progress compares consecutive attempts on the same case and averages the latest review from each distinct case. A recurring gap means at least one No in the same skill across two or more cases. Older ratings stay separate. Export includes the complete answer history, so treat backups as private.
+
+Preview Paper at the default URL, Slate with `?design=slate#progress` and Grove with `?design=grove#progress`. Each supports light and dark mode.
+
 ## Practice
 
-The Practice tab shows all cases. Search, save a case or select a skill, industry and time limit. The optional timer pauses when you leave a case. Your answer stays editable after time expires. Compare your reasoning with the model answer and rate each dimension from 1 to 3. Complete the case after writing an answer and rating every dimension. Editing a completed answer reopens it for review.
+The Practice tab shows all cases. Search, save a case or select a skill, industry and time limit. The optional timer pauses when you leave a case. Your answer stays editable after time expires. Compare your reasoning with the model answer. Outside the pilot, rate each dimension from 1 to 3. Complete the case after writing an answer and rating every dimension. Editing a completed answer reopens it for review.
 
 Learn includes lessons, quizzes, a rotating daily question and additional resources. Each attempt shuffles the answers. After choosing, review the explanation and expand “Why the other answers fall short” to compare alternatives. Completing a case or answering a quiz question contributes to the streak. Progress shows current self-assessments and the most recent completed quiz scores.
 
