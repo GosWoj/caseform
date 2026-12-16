@@ -6,7 +6,7 @@ export default {
   brand: "Cricbuzz",
   name: "Three features, one team",
   skill: "Prioritization",
-  logo: "",
+  logo: "cricbuzz.ico",
   color: "#007678",
   position: 14,
   category: "Sports",

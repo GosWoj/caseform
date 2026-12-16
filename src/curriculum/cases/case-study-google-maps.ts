@@ -6,7 +6,7 @@ export default {
   brand: "Google Maps",
   name: "Testing route recommendations",
   skill: "Experimentation",
-  logo: "googlemaps",
+  logo: "maps.png",
   color: "#298a53",
   position: 5,
   category: "Maps & Navigation",

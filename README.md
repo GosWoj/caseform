@@ -35,7 +35,7 @@ Spotify, Google Maps and Airbnb share five skills. Guided adds a starting point,
 
 Submitting saves a copy of the answer, difficulty, time of submission and checklist. Editing an answer clears the current checks and keeps submitted attempts. Progress compares consecutive attempts on the same case and averages the latest review from each distinct case. A recurring gap means at least one No in the same skill across two or more cases. Older ratings stay separate. Export includes the complete answer history, so treat backups as private.
 
-Preview Paper at the default URL, Slate with `?design=slate#progress` and Grove with `?design=grove#progress`. Each supports light and dark mode.
+Grove supports light and dark mode. Case cards, recommendations and review history use locally stored company logos.
 
 ## Practice
 
@@ -47,4 +47,4 @@ All data stays in local storage for this browser and origin. Clearing site data 
 
 ## Third-party notices
 
-Keep the notices for the curriculum, DM Sans, Lucide and Simple Icons in `public/assets/` when distributing the site. Company marks belong to their owners. The scenarios are interview exercises.
+Keep the notices for the curriculum, DM Sans, Lucide and Simple Icons in `public/assets/` when distributing the site. Company marks belong to their owners. Additional icons come from [Google Maps](https://www.google.com/images/branding/product/ico/web_maps_icon_32dp.ico), [FotMob](https://www.fotmob.com/img/favicon-96x96.png) and [Cricbuzz](https://static.cricbuzz.com/favicon.ico). The scenarios are interview exercises.

@@ -4,7 +4,7 @@ import { cases, lessons } from "../catalog";
 import { rec, data, score, streak, restore } from "../services/storage";
 import { dateKey } from "../services/scoring";
 import { $, icon, toast } from "../components/ui";
-import { card, inProgress } from "../components/case-card";
+import { card, inProgress, logo } from "../components/case-card";
 export function progress() {
   const done = cases.filter((t) => rec(t).done),
     read = lessons.filter((t) => rec(t).done);
@@ -23,7 +23,7 @@ export function progress() {
      .filter((t) => !rec(t).attempts?.length)
      .map(
        (t) =>
-         `<a class="panel line" href="#${t.id}">${t.name}<b>${score(t)}/${3 * t.scenario.rubric.length}</b></a>`,
+         `<a class="panel line" href="#${t.id}"><strong>${logo(t)}${t.name}</strong><b>${score(t)}/${3 * t.scenario.rubric.length}</b></a>`,
      )
      .join("") || '<a class="back" href="#cases">Browse case library →</a>'
  }

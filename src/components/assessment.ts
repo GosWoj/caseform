@@ -10,6 +10,7 @@ import {
 import { type PracticeCase } from "../catalog";
 import { data } from "../services/storage";
 import { insights, percentage, type Checks } from "../services/assessment";
+import { logo } from "./case-card";
 import { escapeText as esc, icon } from "./ui";
 
 export function brief(t: PracticeCase, level: Level) {
@@ -52,7 +53,7 @@ function breakdown(t: PracticeCase, c: Checks) {
 }
 function recommendation() {
   const { next, reason } = insights(data);
-  return `<section class="suggestion"><small>Recommended practice</small><h2>${next.brand}</h2><p>${reason}</p><a class="primary" href="#${next.id}">Open case ${icon("arrow-right", 16)}</a></section>`;
+  return `<section class="suggestion"><small>Recommended practice</small><h2>${logo(next)}${next.brand}</h2><p>${reason}</p><a class="primary" href="#${next.id}">Open case ${icon("arrow-right", 16)}</a></section>`;
 }
 export function feedback(t: PracticeCase, c: Checks) {
   return `<h2>${percentage(c)}% · Self-assessed</h2><p>Based on your selections. Caseform doesn’t grade the text.</p><button class="border" data-action="revise">Revise answer</button>${breakdown(t, c)}${recommendation()}<a class="back" href="#progress">Compare attempts →</a>`;
@@ -76,7 +77,7 @@ export function dashboard() {
        const diff = previous
          ? `${delta > 0 ? "+" : ""}${delta} pp`
          : "First attempt";
-       return `<details class="attempt"><summary><span>${a.t.brand} <em>${a.level}</em></span><time>${new Date(a.at).toLocaleString("en-GB", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</time><b>${score}%</b><span>${diff}</span></summary>
+       return `<details class="attempt"><summary><span class="attempt-company">${logo(a.t)}${a.t.brand} <em>${a.level}</em></span><time>${new Date(a.at).toLocaleString("en-GB", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</time><b>${score}%</b><span>${diff}</span></summary>
  ${previous ? `<p>Change in percentage points since your previous ${a.t.brand} review (${previous.level}).</p>` : ""}
  <div class="compare">${previous ? `<div><h3>Previous answer · ${percentage(previous.checks)}%</h3><div class="pre">${esc(previous.draft)}</div></div>` : ""}<div><h3>This answer · ${score}%</h3><div class="pre">${esc(a.draft)}</div></div></div>
  ${skillKeys.map((k) => `<p>${skills[k]} · ${previous ? percentage(previous.checks, k) + "% → " : ""}${percentage(a.checks, k)}%</p>`).join("")}

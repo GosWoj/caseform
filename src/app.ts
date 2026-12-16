@@ -32,9 +32,6 @@ import {
 } from "./pages/workspace";
 import { learn, lesson, answer, next, startQuiz } from "./pages/learn";
 import { progress, download, importBackup } from "./pages/progress";
-const design = new URLSearchParams(location.search).get("design");
-if (design === "slate" || design === "grove")
-  document.documentElement.dataset.design = design;
 function render() {
   stopTimer();
   $("dialog").close();
