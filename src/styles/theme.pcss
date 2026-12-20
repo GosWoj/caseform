@@ -1,0 +1,126 @@
+header {
+  background: var(--bg);
+}
+.brand:before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  background: var(--accent);
+  clip-path: polygon(
+    0 26%,
+    50% 0,
+    100% 26%,
+    50% 52%,
+    0 26%,
+    0 47%,
+    50% 73%,
+    100% 47%,
+    100% 60%,
+    50% 86%,
+    0 60%
+  );
+}
+.brand {
+  gap: 6px;
+}
+nav a,
+.tabs button {
+  font-weight: 550;
+}
+.on:after {
+  height: 2px;
+}
+h1,
+h2,
+.hero h1 {
+  font-family: var(--heading);
+  font-weight: 660;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(31px, 3.8vw, 46px);
+}
+h2 {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+small {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.panel,
+article,
+.primary,
+.border,
+.tools label,
+textarea,
+select,
+.hero,
+fieldset {
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.hero {
+  background: var(--tint);
+  border: none;
+  color: var(--ink);
+}
+.hero small,
+.hero button:hover,
+.prose a,
+.pilot-links a {
+  color: var(--accent);
+}
+.hero p,
+.skills p,
+.suggestion p,
+.history > p,
+.level,
+.history time,
+.attempt em,
+.attempt summary > span:last-child {
+  color: var(--muted);
+}
+.hero p,
+.hero h1 {
+  max-width: 680px;
+}
+.primary,
+.primary:hover {
+  background: var(--button);
+  color: white;
+}
+.primary:hover {
+  filter: brightness(0.91);
+}
+.pilot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.pilot-links a:hover {
+  text-decoration: underline;
+}
+header {
+  border: none;
+}
+.primary,
+.border {
+  border-radius: 40px;
+}
+nav a {
+  height: 38px;
+  padding: 0 12px;
+}
+nav {
+  gap: 5px;
+}
+nav .on {
+  background: var(--tint);
+  border-radius: 24px;
+}
+nav .on:after {
+  display: none;
+}

@@ -3,36 +3,13 @@
   position: relative;
   overflow: hidden;
   padding: 32px 40px 35px;
-  background: linear-gradient(110deg, #f0ebff, #e6ddff);
-  border: 1px solid #dcd1fc;
-  border-radius: 22px;
-  color: #1c1835;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(#9073d546 1px, transparent 1.4px) 0 0/17px 17px;
-    mask-image: linear-gradient(90deg, transparent 42%, black 80%);
-    z-index: -2;
-  }
-  & img {
-    height: 99%;
-    position: absolute;
-    right: 3.2%;
-    top: 0;
-    z-index: -1;
-  }
 }
 small {
   font-size: 12px;
   letter-spacing: 1.55px;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--purple);
-}
-.hero small,
-.hero button:hover {
-  color: #6032d6;
+  color: var(--accent);
 }
 h1,
 h2,
@@ -53,7 +30,6 @@ h1 {
 .hero p {
   font-size: 17px;
   max-width: 485px;
-  color: #554e70;
   line-height: 1.55;
 }
 .hero .row {
@@ -66,15 +42,6 @@ h1 {
   min-height: 42px;
   padding: 0 17px;
   border-radius: 10px;
-}
-.primary {
-  background: #6840e7;
-  color: white;
-  box-shadow: 0 2px 3px #37149925;
-}
-.primary:hover {
-  background: #5430ce;
-  color: white;
 }
 .primary:disabled {
   opacity: 0.55;
@@ -101,8 +68,8 @@ h2 {
 }
 #count {
   display: inline-block;
-  background: var(--lav);
-  color: var(--purple);
+  background: var(--tint);
+  color: var(--accent);
   border-radius: 10px;
   padding: 2px 9px;
   vertical-align: middle;
@@ -132,7 +99,7 @@ select {
 .tools label:focus-within,
 select:focus,
 .border:hover {
-  border-color: var(--purple);
+  border-color: var(--accent);
 }
 .tabs {
   gap: 30px;
@@ -163,51 +130,16 @@ article {
   position: relative;
   display: flex;
   flex-direction: column;
-  transition: 0.18s;
+  transition: transform 0.18s;
 }
 article:hover {
-  border-color: #b9a7f9;
+  border-color: var(--accent);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px #3019830d;
 }
 strong {
   font-weight: 700;
   gap: 11px;
-}
-.logo {
-  background: var(--brand);
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  color: white;
-  font-size: 23px;
-}
-.logo-spotify,
-.logo-notion {
-  background: transparent;
-  color: var(--brand);
-}
-.logo-spotify i,
-.logo-notion i {
-  width: 38px;
-  height: 38px;
-}
-.logo-spotify {
-  background: #101010;
-  border-radius: 50%;
-}
-.logo-netflix,
-.logo-figma {
-  background: #111;
-  color: var(--brand);
-}
-.logo-chessdotcom {
-  color: white;
-}
-.logo-airbnb {
-  background: #ff5363;
 }
 .bookmark {
   color: var(--muted);
@@ -217,7 +149,7 @@ strong {
   z-index: 1;
 }
 .bookmark[aria-pressed="true"] {
-  color: var(--purple);
+  color: var(--accent);
 }
 .bookmark[aria-pressed="true"] i {
   mask: none;
@@ -245,7 +177,7 @@ article a:after {
 }
 .meta b {
   font-size: 11px;
-  color: var(--purple);
+  color: var(--accent);
   margin-left: auto;
 }
 .tag {

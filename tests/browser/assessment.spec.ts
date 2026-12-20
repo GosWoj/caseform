@@ -1,4 +1,13 @@
-import { test, expect, type Page } from "@playwright/test";
+import { cases } from "../../src/catalog";
+import { pilots } from "../../src/curriculum/pilot";
+import {
+  reload,
+  exportAndClear,
+  restoreBackup,
+  test,
+  expect,
+  type Page,
+} from "./fixtures";
 async function assess(page: Page, answer: string, miss: boolean) {
   await page.locator("textarea").fill(answer);
   await page.click(".editor .primary");
@@ -19,7 +28,7 @@ test("submissions keep immutable answers and skill changes across export and res
   await expect(page.locator(".hint")).toBeVisible();
   await page.locator("#difficulty").selectOption("Advanced");
   await expect(page.locator("#task")).toContainText("one experiment");
-  await page.reload();
+  await reload(page);
   await expect(page.locator("#difficulty")).toHaveValue("Advanced");
   await assess(page, "<b>First draft</b>", true);
   await expect(page.locator("#feedback .suggestion")).toContainText(
@@ -30,14 +39,9 @@ test("submissions keep immutable answers and skill changes across export and res
   await assess(page, "Revised answer", false);
   await page.click('nav a[href="#progress"]');
   await expect(page.locator(".attempt")).toHaveCount(2);
-  const download = page.waitForEvent("download");
-  await page.getByText("Export", { exact: true }).click();
-  const path = await (await download).path();
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
+  const path = await exportAndClear(page);
   await expect(page.locator(".attempt")).toHaveCount(0);
-  page.once("dialog", (dialog) => dialog.accept());
-  await page.locator("#backup").setInputFiles(path);
+  await restoreBackup(page, path);
   await expect(page.locator(".attempt")).toHaveCount(2);
   const item = page.locator(".attempt").first();
   await item.locator("summary").first().click();
@@ -88,6 +92,36 @@ test("the library, featured case and guided links display company marks", async 
   await page
     .locator("article .logo img")
     .evaluateAll((images) =>
-      Promise.all(images.map((img) => (img as HTMLImageElement).decode())),
+      Promise.all(
+        images.map((img) =>
+          img instanceof HTMLImageElement
+            ? img.decode()
+            : Promise.reject(new Error("Missing logo image")),
+        ),
+      ),
     );
+});
+
+test("editing a standard case invalidates its completed review after reload", async ({
+  page,
+}) => {
+  const topic = cases.find((t) => !pilots[t.id]);
+  if (!topic) throw new Error("Missing standard case");
+  await page.goto("/#" + topic.id);
+  await page.fill("textarea", "Initial answer");
+  await page.click(".editor .primary");
+  for (const option of await page
+    .locator('[data-action=rating][value="3"]')
+    .all())
+    await option.check();
+  await page.click("#finish");
+  await expect(page.locator("#finish")).toHaveText("Completed");
+  await page.fill("textarea", "Another answer");
+  await reload(page);
+  await page.click(".editor .primary");
+  await expect(page.locator("#finish")).toBeDisabled();
+  await expect(page.locator("[data-action=rating]:checked")).toHaveCount(0);
+  await expect(page.locator("#score")).toContainText(
+    "0 of " + topic.scenario.rubric.length,
+  );
 });

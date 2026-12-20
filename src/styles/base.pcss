@@ -2,24 +2,28 @@
   font-family: DM;
   src: url(/assets/dm-sans-latin-wght-normal.woff2);
 }
+/* Grove */
 :root {
-  --ink: #1d1b32;
-  --muted: #69697e;
-  --purple: #6741df;
-  --line: #e4e3ed;
-  --bg: #fafafd;
+  --heading: DM, sans-serif;
+  --bg: #f8fbf8;
   --panel: white;
-  --lav: #eee9ff;
+  --line: #d9e5de;
+  --ink: #102e27;
+  --muted: #50665d;
+  --tint: #e0f2e7;
+  --accent: #14634c;
+  --button: #155d49;
+  --radius: 20px;
 }
-.dark {
+:root.dark {
   color-scheme: dark;
-  --ink: #f7f5ff;
-  --muted: #c0bbce;
-  --purple: #b59aff;
-  --line: #403b50;
-  --bg: #181622;
-  --panel: #242133;
-  --lav: #38304c;
+  --bg: #0e1b18;
+  --panel: #172923;
+  --line: #304b41;
+  --ink: #ebfbf2;
+  --muted: #b0c9bd;
+  --tint: #1c3c32;
+  --accent: #91e2ba;
 }
 * {
   box-sizing: border-box;
@@ -83,13 +87,13 @@ button,
 .primary {
   justify-content: center;
   font-weight: 650;
-  transition: 0.16s;
+  transition: filter 0.16s;
 }
 button:hover,
 a:hover,
 button.on,
 nav .on {
-  color: var(--purple);
+  color: var(--accent);
 }
 i {
   display: inline-block;
@@ -136,7 +140,7 @@ nav a,
   position: absolute;
   bottom: -1px;
   height: 3px;
-  background: var(--purple);
+  background: var(--accent);
   width: 100%;
   border-radius: 3px;
 }

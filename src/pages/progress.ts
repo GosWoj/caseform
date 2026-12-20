@@ -1,4 +1,4 @@
-import { dashboard } from "../components/assessment";
+import { dashboard } from "../components/dashboard";
 import { parseProgress } from "../services/progress";
 import { cases, lessons } from "../catalog";
 import { rec, data, score, streak, restore } from "../services/storage";

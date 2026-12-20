@@ -2,8 +2,10 @@ import "./styles/base.pcss";
 import "./styles/library.pcss";
 import "./styles/practice.pcss";
 import "./styles/responsive.pcss";
+import "./styles/theme.pcss";
 import "./styles/pilot.pcss";
-import { changeLevel, checkItem } from "./pages/workspace";
+import "./styles/logos.pcss";
+
 import { $ } from "./components/ui";
 import { header } from "./components/header";
 import { toggleSave } from "./components/case-card";
@@ -23,6 +25,8 @@ import {
   refreshSaved,
 } from "./pages/practice";
 import {
+  changeLevel,
+  checkItem,
   syncWorkspace,
   workspace,
   switchPanel,
@@ -58,6 +62,7 @@ document.addEventListener("click", (event) => {
       data.dark = !data.dark;
       save();
       header();
+      $('[data-action="theme"]').focus();
       break;
     case "randomCase":
       randomCase();
@@ -72,7 +77,7 @@ document.addEventListener("click", (event) => {
       reset();
       break;
     case "bookmark":
-      void toggleSave(button.dataset.id!, button);
+      if (button.dataset.id) void toggleSave(button.dataset.id, button);
       if (!active && route === "cases") refreshSaved();
       break;
     case "close":

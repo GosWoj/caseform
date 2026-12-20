@@ -26,7 +26,7 @@ export function resetTimer() {
   drawTime();
 }
 export function timer() {
-  let r = rec(currentCase());
+  const r = rec(currentCase());
   if (clock) {
     stopTimer();
     drawTime();

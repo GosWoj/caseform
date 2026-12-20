@@ -10,8 +10,37 @@ import { pilots } from "../curriculum/pilot";
 import { rec } from "../services/storage";
 import { $, icon, escapeText } from "../components/ui";
 import { card, inProgress, logo } from "../components/case-card";
-let tab = 0,
-  search = "",
+interface CaseView {
+  title: string;
+  empty: string;
+  matches: (topic: PracticeCase) => boolean | undefined;
+}
+const all: CaseView = {
+  title: "All cases",
+  empty: "No cases match your search",
+  matches: () => true,
+};
+const saved: CaseView = {
+  title: "Saved",
+  empty: "No saved cases here",
+  matches: (topic) => rec(topic).saved,
+};
+const views: CaseView[] = [
+  all,
+  {
+    title: "In progress",
+    empty: "No cases in progress here",
+    matches: inProgress,
+  },
+  {
+    title: "Completed",
+    empty: "No completed cases here",
+    matches: (topic) => rec(topic).done,
+  },
+  saved,
+];
+let tab = all;
+let search = "",
   skill = "",
   industry = "",
   duration = "";
@@ -40,18 +69,14 @@ export function randomCase() {
   const others = cases.filter((t) => t !== featured);
   const pool = others.filter((t) => !rec(t).done);
   const options = pool.length ? pool : others.length ? others : cases;
-  location.hash = options[Math.floor(Math.random() * options.length)].id;
+  const selected = options[Math.floor(Math.random() * options.length)];
+  if (selected) location.hash = selected.id;
 }
 export function renderCases() {
-  const filters: Array<(t: PracticeCase) => boolean | undefined> = [
-    () => true,
-    inProgress,
-    (t) => rec(t).done,
-    (t) => rec(t).saved,
-  ];
+  const query = search.trim().toLowerCase();
   const filtered = order.filter(
     (t) =>
-      filters[tab](t) &&
+      tab.matches(t) &&
       (!skill || skill === t.skill) &&
       (!industry || industry === t.category) &&
       (!duration || Number(duration) === t.minutes) &&
@@ -65,21 +90,21 @@ export function renderCases() {
       ]
         .join(" ")
         .toLowerCase()
-        .includes(search.trim().toLowerCase()),
+        .includes(query),
   );
   $("#count").textContent = String(filtered.length);
   const n = [skill, industry, duration].filter(Boolean).length;
   $("#filter").innerHTML =
     icon("sliders-horizontal") + " Filters" + (n ? " (" + n + ")" : "");
-  $(".tabs").innerHTML = ["All cases", "In progress", "Completed", "Saved"]
+  $(".tabs").innerHTML = views
     .map(
-      (s, i) =>
-        `<button class="${tab === i ? "on" : ""}" aria-pressed="${tab === i}" data-action="tab" data-index="${i}">${i === 3 ? icon("bookmark", 16) : ""}${s}</button>`,
+      (view, i) =>
+        `<button class="${tab === view ? "on" : ""}" aria-pressed="${tab === view}" data-action="tab" data-index="${i}">${view === saved ? icon("bookmark", 16) : ""}${view.title}</button>`,
     )
     .join("");
   $("#cards").innerHTML =
     filtered.map(card).join("") ||
-    `<div class="empty"><h3>${["No cases match your search", "No cases in progress here", "No completed cases here", "No saved cases here"][tab]}</h3><p>${tab === 3 ? "Use the bookmark on a case to save it." : "Try another view or clear your filters."}</p><button class="border" data-action="reset">Show all cases</button></div>`;
+    `<div class="empty"><h3>${tab.empty}</h3><p>${tab === saved ? "Use the bookmark on a case to save it." : "Try another view or clear your filters."}</p><button class="border" data-action="reset">Show all cases</button></div>`;
 }
 export function filters() {
   const select = (
@@ -87,9 +112,9 @@ export function filters() {
     values: (string | number)[],
     current: string,
   ) =>
-    `<label>${title}<select><option value="">All</option>${values.map((v) => `<option value="${v}" ${v == current ? "selected" : ""}>${v}${typeof v === "number" ? " minutes" : ""}</option>`).join("")}</select></label>`;
+    `<label>${title}<select><option value="">All</option>${values.map((v) => `<option value="${v}" ${String(v) === current ? "selected" : ""}>${v}${typeof v === "number" ? " minutes" : ""}</option>`).join("")}</select></label>`;
   $("dialog").innerHTML =
-    `<form method="dialog" data-action="apply"><div class="line"><h2>Filters</h2><button type="button" aria-label="Close" data-action="close">${icon("x")}</button></div>${select("Skill", skills, skill)}${select("Industry", [...new Set(cases.map((t) => t.category))], industry)}${select(
+    `<form method="dialog"><div class="line"><h2>Filters</h2><button type="button" aria-label="Close" data-action="close">${icon("x")}</button></div>${select("Skill", skills, skill)}${select("Industry", [...new Set(cases.map((t) => t.category))], industry)}${select(
       "Time limit",
       [...new Set(cases.map((t) => t.minutes))].sort((a, b) => a - b),
       duration,
@@ -98,8 +123,8 @@ export function filters() {
   $("dialog").showModal();
 }
 export function applyFilters() {
-  [skill, industry, duration] = Array.from(
-    document.querySelectorAll("select"),
+  [skill = "", industry = "", duration = ""] = Array.from(
+    document.querySelectorAll<HTMLSelectElement>("dialog select"),
     (s) => s.value,
   );
   renderCases();
@@ -110,7 +135,7 @@ export function setSearch(value: string) {
   renderCases();
 }
 export function selectTab(index: number) {
-  tab = index;
+  tab = views[index] ?? all;
   renderCases();
   document.querySelector<HTMLButtonElement>(".tabs .on")?.focus();
 }
@@ -120,10 +145,10 @@ export function clearFilters() {
   $("dialog").close();
 }
 export function reset() {
-  tab = 0;
+  tab = all;
   search = skill = industry = duration = "";
   home();
 }
 export function refreshSaved() {
-  if (tab === 3) renderCases();
+  if (tab === saved) renderCases();
 }
