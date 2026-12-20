@@ -1,0 +1,108 @@
+.logo {
+  background: var(--brand);
+  display: grid;
+  place-items: center;
+  color: white;
+  --side: 38px;
+  flex: none;
+  width: var(--side);
+  height: var(--side);
+  border-radius: calc(var(--side) * 0.27);
+}
+.logo-spotify,
+.logo-notion {
+  background: transparent;
+  color: var(--brand);
+}
+.logo-spotify {
+  background: #101010;
+}
+.logo-netflix,
+.logo-figma {
+  background: #111;
+  color: var(--brand);
+}
+.logo-chessdotcom {
+  color: white;
+}
+.logo-airbnb {
+  background: #ff5363;
+}
+.logo i {
+  width: 66%;
+  height: 66%;
+}
+.logo-spotify,
+.logo-cricbuzz {
+  border-radius: 50%;
+}
+.logo-spotify i,
+.logo-notion i,
+.logo img {
+  width: 100%;
+  height: 100%;
+}
+.logo img {
+  object-fit: contain;
+  border-radius: inherit;
+}
+.logo-maps {
+  background: white;
+}
+.logo-maps img {
+  width: 84%;
+  height: 84%;
+}
+.hero h1,
+.suggestion h2,
+.pilot-links a,
+.attempt-company {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero h1 .logo {
+  --side: 1.04em;
+}
+.hero .logo img {
+  display: block;
+  position: static;
+  z-index: auto;
+}
+.pilot-links a,
+.attempt-company {
+  gap: 7px;
+}
+.pilot-links .logo {
+  --side: 21px;
+}
+.attempt-company .logo {
+  --side: 26px;
+}
+.attempt-company {
+  flex-wrap: wrap;
+}
+
+.attempt-company em {
+  margin-left: 3px;
+}
+.suggestion .logo {
+  --side: 36px;
+}
+@media (max-width: 600px) {
+  .attempt-company {
+    gap: 5px;
+  }
+  .attempt-company .logo {
+    --side: 22px;
+  }
+  .attempt > summary .attempt-company:before {
+    margin-right: 1px;
+  }
+  .suggestion .logo {
+    --side: 30px;
+  }
+  .hero h1 {
+    gap: 9px;
+  }
+}

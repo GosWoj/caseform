@@ -14,7 +14,7 @@ export function bookmark(t: PracticeCase) {
   return `<button aria-label="Save ${t.brand} case" aria-pressed="${!!rec(t).saved}" class="bookmark" data-action="bookmark" data-id="${t.id}">${icon("bookmark", 20)}</button>`;
 }
 export async function toggleSave(id: string, b: HTMLElement) {
-  let r = rec({ id });
+  const r = rec({ id });
   r.saved = !r.saved;
   const saved = save();
   b.setAttribute("aria-pressed", String(r.saved));

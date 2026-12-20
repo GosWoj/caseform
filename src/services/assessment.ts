@@ -1,6 +1,6 @@
 import { cases } from "../catalog";
 import {
-  entries,
+  pilotFor,
   levels,
   pilots,
   skillKeys,
@@ -19,7 +19,8 @@ export interface Attempt {
   checks: Checks;
 }
 export const pilotCases = cases.filter((t) => pilots[t.id]);
-const checkIds = skillKeys.flatMap((k) => [k + "0", k + "1"]);
+const skillIds = (skill: Skill) => [skill + "0", skill + "1"];
+const checkIds = skillKeys.flatMap(skillIds);
 export function validChecks(v: unknown): v is Checks {
   return (
     !!v &&
@@ -42,7 +43,7 @@ export function validAttempt(a: unknown): a is Attempt {
     typeof v.at === "number" &&
     Number.isSafeInteger(v.at) &&
     v.at > 0 &&
-    v.at < 8640000000000000 &&
+    Number.isFinite(new Date(v.at).getTime()) &&
     typeof v.draft === "string" &&
     !!v.draft.trim() &&
     levels.some((l) => l === v.level) &&
@@ -51,12 +52,12 @@ export function validAttempt(a: unknown): a is Attempt {
   );
 }
 export function percentage(c: Checks, skill?: Skill) {
-  const ids = checkIds.filter((id) => !skill || id.startsWith(skill));
+  const ids = skill ? skillIds(skill) : checkIds;
   return Math.round(
-    (100 * ids.reduce((sum, id) => sum + c[id], 0)) / (2 * ids.length),
+    (100 * ids.reduce((sum, id) => sum + (c[id] ?? 0), 0)) / (2 * ids.length),
   );
 }
-export function history(data: Progress) {
+function history(data: Progress) {
   return pilotCases
     .flatMap((t) =>
       (data.records[t.id]?.attempts ?? []).map((a) => ({ ...a, t })),
@@ -65,13 +66,20 @@ export function history(data: Progress) {
 }
 export function insights(data: Progress) {
   const all = history(data);
-  const latest = all.filter(
-    (a, i) => all.findIndex((b) => a.t.id === b.t.id) === i,
-  );
+  // Walk oldest to newest so each review can reference its predecessor in constant time.
+  type Review = (typeof all)[number];
+  const byCase = new Map<string, Review>();
+  const previous = new Map<Review, Review>();
+  for (const attempt of [...all].reverse()) {
+    const prior = byCase.get(attempt.t.id);
+    if (prior) previous.set(attempt, prior);
+    byCase.set(attempt.t.id, attempt);
+  }
+  const latest = [...byCase.values()];
   const metrics = skillKeys.map((skill) => {
     const scores = latest.map((a) => percentage(a.checks, skill));
-    const misses = latest.filter(
-      (a) => a.checks[skill + "0"] === 0 || a.checks[skill + "1"] === 0,
+    const misses = latest.filter((a) =>
+      skillIds(skill).some((id) => a.checks[id] === 0),
     ).length;
     return {
       skill,
@@ -83,16 +91,18 @@ export function insights(data: Progress) {
   });
   const weakest = metrics
     .filter((m) => m.score !== null && m.score < 100)
-    .sort((a, b) => a.score! - b.score!)[0]?.skill;
+    .sort((a, b) => (a.score ?? 100) - (b.score ?? 100))[0]?.skill;
   const options = pilotCases.filter((t) => t.id !== all[0]?.t.id);
   const rank = (id: string) =>
-    (weakest && pilots[id].focus.includes(weakest) ? 2 : 0) +
-    (latest.some((a) => a.t.id === id) ? 0 : 1);
-  const next = options.sort((a, b) => rank(b.id) - rank(a.id))[0];
+    (weakest && pilotFor(id).focus.includes(weakest) ? 2 : 0) +
+    (byCase.has(id) ? 0 : 1);
+  const next =
+    options.sort((a, b) => rank(b.id) - rank(a.id))[0] ?? pilotCases[0];
+  if (!next) throw new Error("No self-review cases configured");
   const reason = weakest
-    ? `Practise ${skills[weakest].toLowerCase()}. ${entries(pilots[next.id]).find((c) => c.skill === weakest)!.advice}`
+    ? `Practise ${skills[weakest].toLowerCase()}. ${pilotFor(next.id).rubric[weakest][0][1]}`
     : all.length
       ? "Try the advanced brief and defend your choice under a new constraint."
       : "Complete your first self-review to see where to focus.";
-  return { all, latest, metrics, next, reason };
+  return { previous, all, latest, metrics, next, reason };
 }

@@ -205,3 +205,9 @@ export const entries = (p: Pilot) =>
       advice,
     })),
   );
+
+export function pilotFor(id: string): Pilot {
+  const pilot = pilots[id];
+  if (!pilot) throw new Error("Missing self-review criteria for " + id);
+  return pilot;
+}

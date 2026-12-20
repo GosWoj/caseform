@@ -1,3 +1,5 @@
+export function $(s: "textarea"): HTMLTextAreaElement;
+export function $(s: "#difficulty"): HTMLSelectElement;
 export function $(s: "dialog"): HTMLDialogElement;
 export function $(s: "#finish"): HTMLButtonElement;
 export function $(s: string): HTMLElement;

@@ -31,7 +31,7 @@ export function review(progress: TopicProgress, total: number) {
     !!progress.draft?.trim() &&
     scores.length === total &&
     Array.from({ length: total }, (_, i) => ratings[i]).every((n) =>
-      [1, 2, 3].includes(n),
+      [1, 2, 3].includes(n ?? 0),
     );
   return {
     points: scores.reduce((a, b) => a + b, 0),

@@ -1,16 +1,13 @@
+import { mergeProgress } from "../../src/services/merge";
 import { it, expect } from "vitest";
-import { entries, pilots } from "../../src/curriculum/pilot";
+import { entries, pilotFor } from "../../src/curriculum/pilot";
 import {
   insights,
   percentage,
   pilotCases,
   type Attempt,
 } from "../../src/services/assessment";
-import {
-  parseProgress,
-  mergeProgress,
-  type Progress,
-} from "../../src/services/progress";
+import { parseProgress, type Progress } from "../../src/services/progress";
 function attempt(at: number, value: number): Attempt {
   return {
     id: String(at),
@@ -18,7 +15,7 @@ function attempt(at: number, value: number): Attempt {
     level: "Standard",
     draft: "I would test this.",
     checks: Object.fromEntries(
-      entries(pilots["case-study-spotify"]).map((c) => [c.id, value]),
+      entries(pilotFor(spotify)).map((c) => [c.id, value]),
     ),
   };
 }
@@ -31,7 +28,7 @@ it("keeps every pilot comparable and leaves unseen skills unrated", () => {
     "Spotify",
   ]);
   for (const t of pilotCases) {
-    const items = entries(pilots[t.id]);
+    const items = entries(pilotFor(t.id));
     expect(new Set(items.map((item) => item.id)).size).toBe(10);
     expect(items.every((i) => i.advice && i.question)).toBe(true);
   }
@@ -57,6 +54,9 @@ it("weights distinct cases equally, highlights recurring misses and targets expe
     score: 13,
     misses: 2,
   });
+  const [newest] = result.all;
+  if (!newest) throw new Error("Missing review");
+  expect(result.previous.get(newest)).toMatchObject({ at: 1 });
   expect(result.next.brand).toBe("Google Maps");
 });
 it("merges independent submissions exactly once across tabs and validates backups", () => {
@@ -67,6 +67,28 @@ it("merges independent submissions exactly once across tabs and validates backup
   const merged = mergeProgress(blank(), one, two);
   expect(mergeProgress(blank(), one, merged)).toEqual(merged);
   expect(insights(parseProgress(JSON.stringify(merged))).all).toHaveLength(2);
-  merged.records[spotify].attempts![0].checks.decision0 = 9;
+  const invalid = attempt(3, 2);
+  invalid.checks.decision0 = 9;
+  merged.records[spotify] = { attempts: [invalid] };
   expect(() => parseProgress(JSON.stringify(merged))).toThrow();
+});
+
+it("does not apply an old checklist after a difficulty change", () => {
+  const base = blank();
+  base.records[spotify] = { draft: "a", level: "Standard" };
+  const local = structuredClone(base);
+  local.records[spotify] = {
+    draft: "a",
+    level: "Standard",
+    done: true,
+    checks: attempt(1, 2).checks,
+  };
+  const remote = structuredClone(base);
+  remote.records[spotify] = {
+    draft: "a",
+    level: "Advanced",
+    done: false,
+    checks: {},
+  };
+  expect(mergeProgress(base, local, remote)).toEqual(remote);
 });

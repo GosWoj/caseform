@@ -1,12 +1,8 @@
+import { mergeProgress } from "./merge";
 import { toast } from "../components/ui";
 import type { PracticeCase } from "../catalog";
 import { review, dateKey, streakLength } from "./scoring";
-import {
-  loadProgress,
-  mergeProgress,
-  parseProgress,
-  type Progress,
-} from "./progress";
+import { loadProgress, parseProgress, type Progress } from "./progress";
 
 const key = "caseform-v1";
 let failed = false;
@@ -77,9 +73,15 @@ window.addEventListener("pagehide", () => {
   }
 });
 export async function restore(progress: Progress) {
-  return navigator.locks
-    ? navigator.locks.request(key, () => write(progress))
-    : write(progress);
+  try {
+    return navigator.locks
+      ? await navigator.locks.request(key, () => write(progress))
+      : write(progress);
+  } catch {
+    // A denied lock is a storage failure, even when the backup itself is valid.
+    status(true);
+    return false;
+  }
 }
 export function activity() {
   const today = dateKey();
